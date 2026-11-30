@@ -41,16 +41,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   width: calc(100% + 32px);
   margin: 0 -16px 14px -16px;
-  min-height: 62px;
-  padding: 7px 20px;
+  min-height: 74px;
+  padding: 11px 22px;
   border-radius: 0;
   border: none;
-  border-bottom: 1px solid #072216;
-  background: linear-gradient(180deg, #164e36 0%, #103c29 55%, #0b2f1f 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.14);
+  border-bottom: 1px solid #09291b;
+  background: linear-gradient(180deg, #144932 0%, #0d3725 100%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
 .header-brand-cluster {
@@ -58,17 +58,16 @@ body {
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex: 0 0 auto;
   background: #ffffff;
-  padding: 5px 13px;
+  padding: 7px 16px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
 }
 
 .brand-logo-cargo {
-  height: 34px;
+  height: 42px;
   width: auto;
   object-fit: contain;
 }
@@ -76,14 +75,14 @@ body {
 .brand-divider {
   display: inline-block;
   width: 1.5px;
-  height: 26px;
+  height: 32px;
   background: #cbd5e1;
   flex-shrink: 0;
 }
 
 .brand-logo-voctt {
-  height: 34px;
-  width: 34px;
+  height: 42px;
+  width: 42px;
   object-fit: contain;
   border-radius: 50%;
   border: 1.5px solid #cbd5e1;
@@ -109,23 +108,21 @@ body {
 }
 
 .header-controls-cluster .form-select {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.10) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-bottom-color: rgba(4, 22, 14, 0.65);
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
   font-size: 0.74rem;
   font-weight: 600;
   padding: 5px 26px 5px 10px;
   min-width: 175px;
   border-radius: 8px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 5px rgba(0, 0, 0, 0.24);
 }
 
 .header-controls-cluster .form-select:focus {
-  background-color: rgba(255, 255, 255, 0.20);
-  border-color: rgba(255, 255, 255, 0.52);
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.45);
   color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 0.15rem rgba(34, 197, 94, 0.28);
+  box-shadow: 0 0 0 0.15rem rgba(34, 197, 94, 0.25);
 }
 
 .header-controls-cluster .form-select option {
@@ -135,7 +132,7 @@ body {
 
 .cockpit-modos {
   align-self: center;
-  padding: 2px 1px 4px 1px !important;
+  padding: 0 !important;
   margin-bottom: 0;
   min-width: 0;
 }
@@ -145,52 +142,31 @@ body {
   margin-block: 0;
 }
 
-/* BOTÕES DA BARRA SUPERIOR COM RELEVO 3D TÁTIL */
+/* BOTÕES DA BARRA SUPERIOR LISOS (FLAT) */
 .btn-toggle-tipo {
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-bottom: 2px solid rgba(3, 18, 11, 0.72);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
-  color: #f1f5f9;
-  font-size: 0.71rem;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.72rem;
   font-weight: 600;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 20px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.30),
-    0 3px 6px rgba(0, 0, 0, 0.28),
-    0 1px 2px rgba(0, 0, 0, 0.35);
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
   flex-shrink: 0;
 }
 .btn-toggle-tipo:hover:not(.active) {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.12) 100%);
+  background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.38);
-  border-bottom-color: rgba(3, 18, 11, 0.80);
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 5px 10px rgba(0, 0, 0, 0.34),
-    0 2px 3px rgba(0, 0, 0, 0.40);
-}
-.btn-toggle-tipo:active {
-  transform: translateY(1px);
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.35),
-    0 1px 2px rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.34);
 }
 .btn-toggle-tipo.active {
-  background: linear-gradient(180deg, #4ade80 0%, #22c55e 55%, #16a34a 100%) !important;
-  color: #042411 !important;
-  border-color: #86efac !important;
-  border-bottom: 2px solid #14532d !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 4px 10px rgba(22, 163, 74, 0.45),
-    0 2px 4px rgba(0, 0, 0, 0.32) !important;
+  background: #22c55e !important;
+  color: #052e16 !important;
+  border-color: #22c55e !important;
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.30) !important;
 }
 
 .btn-sync-discreto {
@@ -198,36 +174,21 @@ body {
   align-items: center;
   gap: 5px;
   flex: 0 0 auto;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.07) 100%);
-  color: #f8fafc;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-bottom: 2px solid rgba(3, 18, 11, 0.72);
-  font-size: 0.68rem;
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.69rem;
   font-weight: 600;
-  padding: 5px 10px;
+  padding: 6px 10px;
   border-radius: 7px;
   white-space: nowrap;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 3px 6px rgba(0, 0, 0, 0.28),
-    0 1px 2px rgba(0, 0, 0, 0.35);
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 .btn-sync-discreto:hover,
 .btn-sync-discreto:focus-visible {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.12) 100%);
+  background: rgba(255, 255, 255, 0.20);
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.40);
-  border-bottom-color: rgba(3, 18, 11, 0.80);
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
-    0 5px 10px rgba(0, 0, 0, 0.34),
-    0 2px 3px rgba(0, 0, 0, 0.40);
-}
-.btn-sync-discreto:active {
-  transform: translateY(1px);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 .btn-sync-discreto:disabled {
   opacity: 0.65;
@@ -813,28 +774,20 @@ body {
   margin: 8px 0;
   padding: 7px 10px;
   color: #1c483a;
-  background: linear-gradient(180deg, #f8fcfa 0%, #ebf5ef 100%);
-  border: 1px solid #c3dccb;
-  border-bottom: 2px solid #9ab9a5;
-  border-radius: 7px;
+  background: #f1f8f4;
+  border: 1px solid #cbded2;
+  border-radius: 6px;
   font-size: 0.72rem;
   font-weight: 600;
   text-align: center;
-  box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgba(15, 23, 42, 0.06);
-  transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.14s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .btn-expandir-postos-externos:hover,
 .btn-expandir-postos-externos:focus-visible {
-  background: linear-gradient(180deg, #eff8f2 0%, #dff0e5 100%);
+  background: #e5f2e9;
   border-color: #9ab9a5;
-  transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 #ffffff, 0 4px 8px rgba(15, 23, 42, 0.10);
   outline: 2px solid rgba(28, 72, 58, 0.16);
   outline-offset: 1px;
-}
-.btn-expandir-postos-externos:active {
-  transform: translateY(1px);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
 }
 .btn-expandir-postos-externos[hidden] {
   display: none;
@@ -1491,61 +1444,44 @@ body {
 }
 .btn-sync:hover { background: var(--cargosoft-green-hover); color: #ffffff; }
 
-/* BOTÕES DE TRATATIVA SÓLIDOS COM RELEVO 3D */
+/* BOTÕES DE TRATATIVA SÓLIDOS LISOS (FLAT) */
 .btn-tratativa {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: linear-gradient(180deg, #235847 0%, #1c483a 100%);
+  background: #1c483a;
   border: 1px solid #1c483a;
-  border-bottom: 2px solid #0e261e;
   color: #ffffff;
   font-size: 0.70rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 6px;
   white-space: nowrap;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 2px 5px rgba(15, 23, 42, 0.22);
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .btn-tratativa:hover {
-  background: linear-gradient(180deg, #1c483a 0%, #14352a 100%);
-  color: #ffffff;
+  background: #14352a;
   border-color: #14352a;
-  border-bottom-color: #091813;
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.30),
-    0 4px 8px rgba(15, 23, 42, 0.28);
-}
-.btn-tratativa:active {
-  transform: translateY(1px);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+  color: #ffffff;
 }
 .btn-tratativa.tratativa-recente {
-  background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+  background: #15803d;
   border-color: #15803d;
-  border-bottom: 2px solid #14532d;
   color: #ffffff;
 }
 .btn-tratativa.tratativa-recente:hover {
-  background: linear-gradient(180deg, #15803d 0%, #166534 100%);
+  background: #166534;
   border-color: #166534;
-  border-bottom-color: #0f3d21;
   color: #ffffff;
 }
 .btn-tratativa.tratativa-atrasada {
-  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  background: #d97706;
   border-color: #d97706;
-  border-bottom: 2px solid #92400e;
   color: #ffffff;
 }
 .btn-tratativa.tratativa-atrasada:hover {
-  background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+  background: #b45309;
   border-color: #b45309;
-  border-bottom-color: #78350f;
   color: #ffffff;
 }
 
