@@ -883,6 +883,9 @@ function processarPainel() {
   const elCardVol = document.getElementById('cardVolume');
   const elCardGasto = document.getElementById('cardGasto');
   const elCardPm = document.getElementById('cardPrecoMedio');
+  const elCardPmSplit = document.getElementById('cardPrecoMedioSplit');
+  const elCardPmRota = document.getElementById('cardPmRota');
+  const elCardPmInterno = document.getElementById('cardPmInterno');
 
   if (elCardVol) elCardVol.innerText = somaLitrosCards.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + " L";
   if (elCardGasto) elCardGasto.innerText = "R$ " + somaGastoCards.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -891,15 +894,34 @@ function processarPainel() {
       ? "R$ " + precoMedioCard.toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })
       : "R$ 0,000";
   }
+  if (elCardPmSplit) {
+    elCardPmSplit.hidden = modoAtual !== 'TODOS';
+  }
+  if (elCardPmRota) {
+    elCardPmRota.innerText = pmRota > 0
+      ? "R$ " + pmRota.toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })
+      : "R$ --";
+  }
+  if (elCardPmInterno) {
+    elCardPmInterno.innerText = pmInterno > 0
+      ? "R$ " + pmInterno.toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })
+      : "R$ --";
+  }
+
   const elCardPmLabel = document.getElementById('cardPrecoMedioLabel');
   if (elCardPmLabel) {
     elCardPmLabel.innerText = mesSel === 'YTD' ? 'PREÇO MÉDIO ACUMULADO' : 'PREÇO MÉDIO MENSAL';
   }
   const elCardPmSub = document.getElementById('cardPrecoMedioSub');
   if (elCardPmSub) {
-    elCardPmSub.innerText = mesSel === 'YTD'
+    const sufixoModo = modoAtual === 'INTERNO'
+      ? ' • Tanques Próprios'
+      : modoAtual === 'EXTERNO'
+        ? ' • Rota Rodoviária'
+        : '';
+    elCardPmSub.innerText = (mesSel === 'YTD'
       ? `Média acumulada até ${mesMaisRecenteModo || '--'}`
-      : `Média da competência ${mesSel}`;
+      : `Média da competência ${mesSel}`) + sufixoModo;
     elCardPmSub.title = elCardPmSub.innerText;
   }
 
