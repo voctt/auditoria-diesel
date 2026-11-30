@@ -97,7 +97,7 @@
         <div class="map-container map-container-dashboard">
           <div class="d-flex justify-content-between align-items-center mb-1">
             <span class="small fw-bold text-dark text-uppercase" style="font-size: 0.68rem;">
-              <i class="bi bi-geo-alt-fill me-1 text-success"></i> FILTRO POR ESTADO
+              <i class="bi bi-geo-alt-fill me-1" style="color: var(--cor-interno-azul);"></i> FILTRO POR ESTADO
             </span>
             <span class="text-muted" style="font-size: 0.62rem;" id="lblHoverEstado">Passe o mouse ou clique</span>
           </div>
@@ -106,15 +106,15 @@
             <div id="miniMapaBrasil"></div>
           </div>
 
-          <div class="d-flex justify-content-between align-items-center pt-1 border-top" style="font-size: 0.62rem;">
-            <span class="text-muted"><span class="legend-indicator" style="background:#e2e8f0;"></span>Sem Base</span>
-            <div class="d-flex align-items-center gap-1">
-              <span class="text-muted">Concentração:</span>
-              <span id="legendaConcentracao" class="d-inline-flex align-items-center gap-1" aria-live="polite">
-                <span class="legend-indicator" style="background:#4ade80;" title="Baixo"></span>
-                <span class="legend-indicator" style="background:#22c55e;" title="Médio"></span>
-                <span class="legend-indicator" style="background:#1c483a;" title="Alto"></span>
-                <span class="legend-indicator" style="background:#062316;" title="Muito Alto"></span>
+          <div class="mapa-legenda-rodape pt-1 border-top">
+            <span class="legenda-faixa-item text-muted"><span class="legend-indicator" style="background:#e2e8f0;"></span>Sem Base</span>
+            <div class="mapa-legenda-grupo">
+              <span class="text-muted">Volume:</span>
+              <span id="legendaConcentracao" class="mapa-legenda-faixas" aria-live="polite">
+                <span class="legend-indicator" style="background:#bae6fd;" title="Baixo"></span>
+                <span class="legend-indicator" style="background:#56a3c7;" title="Médio"></span>
+                <span class="legend-indicator" style="background:#1d6382;" title="Alto"></span>
+                <span class="legend-indicator" style="background:#0f3447;" title="Muito Alto"></span>
               </span>
             </div>
           </div>
