@@ -369,11 +369,31 @@ body {
   min-height: 0;
   background: transparent;
 }
-#legendaConcentracao {
-  max-width: 72%;
-  overflow-x: auto;
+.mapa-legenda-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 0.61rem;
+  line-height: 1.2;
+}
+.mapa-legenda-grupo {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.mapa-legenda-faixas {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+}
+.legenda-faixa-item {
+  display: inline-flex;
+  align-items: center;
   white-space: nowrap;
-  scrollbar-width: thin;
 }
 
 /* CARD EXECUTIVO: RESUMO DE ABASTECIMENTOS (BARRA DUPLA FINANCEIRO X VOLUME) */
