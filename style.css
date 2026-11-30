@@ -1242,4 +1242,926 @@ body {
   font-size: 0.60rem;
   color: var(--text-muted);
   white-space: nowrap;
-  font-family: monospace
+  font-family: monospace;
+}
+.item-prioridade-valor {
+  font-weight: 600;
+  color: #dc2626;
+  font-family: monospace;
+  white-space: nowrap;
+  margin-left: 6px;
+}
+.item-prioridade-status {
+  padding: 2px 6px;
+  color: #92400e;
+  background: #fef3c7;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* TABELA SINTÉTICA DE CONFERÊNCIA */
+.card-tabela-resumo {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 8px 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  height: 100%;
+  min-height: 122px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.tabela-sintetica {
+  font-size: 0.68rem;
+  margin-bottom: 0;
+  width: 100%;
+}
+.tabela-sintetica th {
+  font-size: 0.60rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-color);
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+.tabela-sintetica td {
+  padding: 4px 6px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+
+.panel-box {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  margin-bottom: 20px;
+  position: relative;
+}
+.panel-header {
+  padding: 8px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.panel-header-termometro {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+}
+.termometro-titulo {
+  flex: 0 0 auto;
+  min-width: max-content;
+}
+.termometro-filtros {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+}
+.termometro-filtros > div:has(#filtroPosto) {
+  flex: 1 1 190px;
+  min-width: 165px;
+}
+.termometro-filtros #filtroPosto {
+  width: 100%;
+}
+.termometro-filtros > div:has(#campoBusca) {
+  flex: 0 1 230px;
+  min-width: 180px;
+}
+@media (max-width: 1280px) {
+  .panel-header-termometro {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .termometro-filtros {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+.card-posto-termometro {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+.card-posto-termometro:hover {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  border-color: #cbd5e1;
+  z-index: 10;
+}
+.card-posto-termometro.zebrado-sutil {
+  background: linear-gradient(to right, #f8fafc 0%, #f1f5f9 60%, #ffffff 100%);
+}
+
+.col-posto-identificacao {
+  width: 310px;
+  min-width: 310px;
+  max-width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nome-posto-completo {
+  font-size: 0.80rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.25;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.col-posto-grafico {
+  flex: 1;
+  height: 48px;
+  position: relative;
+  min-width: 130px;
+}
+
+.linha-corte-tempo {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 2px;
+  background-color: #64748b;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.col-posto-metricas {
+  width: 660px;
+  min-width: 660px;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.col-m-vol { width: 75px; flex-shrink: 0; }
+.col-m-pm { width: 85px; flex-shrink: 0; }
+.col-m-anp { width: 75px; flex-shrink: 0; }
+.col-m-gap { width: 105px; flex-shrink: 0; }
+.col-m-ult { width: 90px; flex-shrink: 0; }
+.col-m-impacto { width: 100px; flex-shrink: 0; }
+.col-m-btn { width: 85px; flex-shrink: 0; text-align: right; }
+
+.clickable-posto {
+  cursor: pointer;
+  text-decoration: underline dotted #94a3b8;
+}
+.clickable-posto:hover {
+  color: #2563eb !important;
+}
+
+.badge-uf {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.70rem;
+  letter-spacing: 0.03em;
+}
+
+.badge-tipo {
+  font-size: 0.60rem;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.tipo-rota { background: #f5e6d8; color: var(--cor-rota-terracota-escuro); }
+.tipo-interno { background: #dff0f7; color: var(--cor-interno-azul-escuro); }
+
+.badge-dispersao-local {
+  font-size: 0.58rem;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  padding: 1px 4px;
+  border-radius: 3px;
+  margin-left: 4px;
+  font-weight: 600;
+  cursor: help;
+}
+.badge-oportunidade-anp {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  padding: 1px 5px;
+  border: 1px solid #e8c66a;
+  border-radius: 3px;
+  background: #fff8df;
+  color: #79500a;
+  font: inherit;
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.badge-oportunidade-anp:hover,
+.badge-oportunidade-anp:focus-visible {
+  background: #ffefb0;
+  border-color: #c89421;
+  outline: 2px solid rgba(200, 148, 33, 0.35);
+  outline-offset: 1px;
+}
+.resumo-oportunidade-anp {
+  max-width: 380px;
+  margin-top: 5px;
+  padding: 6px 8px;
+  border-left: 3px solid #c89421;
+  border-radius: 3px;
+  background: #fff8df;
+  color: #59400e;
+  font-size: 0.66rem;
+  line-height: 1.4;
+}
+.resumo-oportunidade-anp[hidden] {
+  display: none;
+}
+
+.btn-sync {
+  background: var(--cargosoft-green);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.80rem;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+.btn-sync:hover { background: var(--cargosoft-green-hover); color: #ffffff; }
+
+/* BOTÕES DE TRATATIVA SÓLIDOS LISOS (FLAT) */
+.btn-tratativa {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #1c483a;
+  border: 1px solid #1c483a;
+  color: #ffffff;
+  font-size: 0.70rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-tratativa:hover {
+  background: #14352a;
+  border-color: #14352a;
+  color: #ffffff;
+}
+.btn-tratativa.tratativa-recente {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+.btn-tratativa.tratativa-recente:hover {
+  background: #166534;
+  border-color: #166534;
+  color: #ffffff;
+}
+.btn-tratativa.tratativa-atrasada {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+.btn-tratativa.tratativa-atrasada:hover {
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+.legend-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 3px;
+}
+
+.map-container {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  height: 100%;
+  min-height: 255px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#miniMapaBrasil {
+  width: 100%;
+  height: 215px;
+  min-height: 215px;
+  background: #ffffff;
+  border-radius: 6px;
+  z-index: 2;
+}
+#miniMapaBrasil .leaflet-control-attribution,
+#miniMapaBrasil .leaflet-control-zoom {
+  display: none !important;
+}
+
+.custom-leaflet-tooltip {
+  background: rgba(15, 23, 42, 0.96) !important;
+  border: 1px solid #334155 !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25) !important;
+  padding: 6px 10px !important;
+  z-index: 1050 !important;
+}
+.custom-leaflet-tooltip:before {
+  border-top-color: rgba(15, 23, 42, 0.96) !important;
+}
+
+/* TOOLTIP APEXCHARTS */
+.apexcharts-tooltip.apexcharts-theme-dark {
+  background: rgba(15, 23, 42, 0.96) !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  padding: 2px 6px !important;
+  font-size: 0.62rem !important;
+  border-radius: 4px !important;
+}
+.apexcharts-tooltip-title {
+  font-size: 0.60rem !important;
+  padding: 1px 3px !important;
+  margin-bottom: 2px !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+  font-weight: 700 !important;
+}
+.apexcharts-tooltip-series-group {
+  padding: 1px 2px !important;
+}
+.apexcharts-tooltip-text {
+  font-size: 0.60rem !important;
+  line-height: 1.15 !important;
+}
+
+#secaoRoteirizador, #secaoMatrizesGerenciais, #secaoAuditoriaComercial {
+  display: none;
+}
+#mapLeaflet {
+  height: 580px;
+  width: 100%;
+  border-radius: 8px;
+  z-index: 5;
+}
+body.preparando-impressao-roteiro #secaoRoteirizador > .p-3 { padding: 0 !important; }
+body.preparando-impressao-roteiro #secaoRoteirizador .row {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 194mm !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+body.preparando-impressao-roteiro #secaoRoteirizador .row > .col-md-4 { display: none !important; }
+body.preparando-impressao-roteiro #secaoRoteirizador .row > .col-md-8 { display: contents !important; }
+body.preparando-impressao-roteiro #mapLeaflet {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 194mm !important;
+  border-radius: 0 !important;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+body.preparando-impressao-roteiro #areaImpressaoRoteiro {
+  display: block !important;
+  position: absolute !important;
+  left: 8mm;
+  right: 8mm;
+  bottom: 8mm;
+  z-index: 1000;
+  width: auto;
+  max-height: 62%;
+  overflow: visible;
+  margin: 0 !important;
+  padding: 3mm !important;
+  border: 1px solid rgba(148, 163, 184, 0.55) !important;
+  border-radius: 4px !important;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.80) 58%, rgba(255, 255, 255, 0.64) 100%) !important;
+  box-shadow: 0 2mm 6mm rgba(15, 23, 42, 0.12) !important;
+  backdrop-filter: blur(2px);
+}
+body.preparando-impressao-roteiro #areaImpressaoRoteiro > h6 {
+  margin: 0 0 2mm !important;
+  padding: 0 0 1.5mm !important;
+  font-size: 10pt !important;
+}
+body.preparando-impressao-roteiro #mapLeaflet .leaflet-tile {
+  opacity: 0.42 !important;
+  filter: grayscale(0.25) blur(0.35px);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.leaflet-posto-marker {
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+.leaflet-posto-marker i {
+  color: var(--posto-marker-color);
+  display: block;
+  font-size: var(--posto-marker-size, 24px);
+  line-height: 28px;
+  filter: drop-shadow(0 1px 2px #ffffff) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+}
+.leaflet-routing-container {
+  display: none !important;
+}
+
+.autocomplete-list {
+  z-index: 1060;
+  position: absolute;
+  width: 100%;
+  top: 100%;
+  left: 0;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  max-height: 190px;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.input-cidade-rota.foco-ativo {
+  border-color: #16a34a !important;
+  box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25) !important;
+}
+
+/* ABA DE AUDITORIA COMERCIAL */
+.header-auditoria-banner {
+  background: linear-gradient(135deg, #062316 0%, #0f3d26 50%, #144e31 100%);
+  border-radius: 10px;
+  padding: 12px 18px;
+  color: #ffffff;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* BANNER FLUXOGRAMA METODOLÓGICO */
+.box-metodologia-fluxo {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: #e2e8f0;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.card-fluxo-passo {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 10px;
+  height: 100%;
+}
+.card-fluxo-passo.destaque-verde {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.08);
+}
+.card-fluxo-passo.destaque-azul {
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.08);
+}
+
+.tabela-auditoria {
+  font-size: 0.74rem;
+  width: 100%;
+  margin-bottom: 0;
+}
+.tabela-auditoria th {
+  background: #f8fafc;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid var(--border-color);
+  padding: 8px 10px;
+  white-space: nowrap;
+  user-select: none;
+}
+.tabela-auditoria td {
+  padding: 8px 10px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+.badge-conformidade {
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.conf-ok { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+.conf-blindado { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+.conf-quebra { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+.conf-alerta { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
+.conf-espera { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+/* LINHA DE MICRO AUDITORIA EXPANSÍVEL (GAVETA) */
+.linha-detalhe-gaveta {
+  background: #f8fafc !important;
+  border-bottom: 2px solid #cbd5e1;
+}
+.tabela-micro-gaveta {
+  font-size: 0.68rem;
+  background: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 0;
+}
+.tabela-micro-gaveta th {
+  background: #f1f5f9;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #475569;
+  padding: 4px 8px;
+}
+.tabela-micro-gaveta td {
+  padding: 4px 8px;
+  vertical-align: middle;
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  body { background: #ffffff !important; padding: 0 !important; }
+  body > .container-fluid > *:not(#secaoRoteirizador) { display: none !important; }
+  #secaoRoteirizador { display: block !important; border: none !important; margin: 0 !important; padding: 0 !important; }
+  #secaoRoteirizador > *:not(.p-3),
+  #secaoRoteirizador .row > .col-md-4 { display: none !important; }
+  #secaoRoteirizador > .p-3 { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  #secaoRoteirizador .row { display: block !important; position: relative !important; width: 100% !important; height: 194mm !important; margin: 0 !important; overflow: hidden !important; }
+  #secaoRoteirizador .row > .col-md-4 { display: none !important; }
+  #secaoRoteirizador .row > .col-md-8 { display: contents !important; }
+  #mapLeaflet { display: block !important; position: absolute !important; inset: 0; width: 100% !important; height: 194mm !important; border-radius: 0 !important; page-break-inside: avoid; break-inside: avoid; }
+  #mapLeaflet .leaflet-control-container { display: none !important; }
+  #areaImpressaoRoteiro { display: block !important; position: absolute !important; left: 8mm; right: 8mm; bottom: 8mm; z-index: 1000; width: auto; max-height: 62%; overflow: visible; margin: 0 !important; padding: 3mm !important; border: 1px solid rgba(148, 163, 184, 0.55) !important; border-radius: 4px !important; background: linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.80) 58%, rgba(255, 255, 255, 0.64) 100%) !important; box-shadow: 0 2mm 6mm rgba(15, 23, 42, 0.12) !important; backdrop-filter: blur(2px); }
+  #areaImpressaoRoteiro > h6 { margin: 0 0 2mm !important; padding: 0 0 1.5mm !important; font-size: 10pt !important; }
+  #controlesSelecaoPostos { display: none !important; }
+  #tabelaPostosSugeridos { width: 100% !important; margin: 0 !important; --bs-table-bg: transparent; background: transparent !important; }
+  #tabelaPostosSugeridos tbody td { background-color: rgba(255, 255, 255, 0.50) !important; }
+  #tabelaPostosSugeridos thead th { background-color: rgba(33, 37, 41, 0.88) !important; }
+  #tabelaPostosSugeridos .coluna-selecao-posto { display: none !important; }
+  #tabelaPostosSugeridos tbody tr:not(.linha-selecionada-impressao) { display: none !important; }
+  #tabelaPostosSugeridos tr { page-break-inside: avoid; break-inside: avoid; }
+  #tabelaPostosSugeridos thead { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #mapLeaflet .leaflet-pane,
+  #mapLeaflet .leaflet-layer,
+  #mapLeaflet .leaflet-tile-container { visibility: visible !important; opacity: 1 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #mapLeaflet .leaflet-tile { visibility: visible !important; opacity: 0.42 !important; filter: grayscale(0.25) blur(0.35px); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  button, .btn, footer, .footer, .rodape, .panel-header { display: none !important; }
+}
+
+/* ==========================================================================
+   RELATÓRIO EXECUTIVO A4 IMPRESSO / DOSSIÊ DA DIRETORIA (body.printing-dossie)
+   Transforma a tela de Fechamento Executivo em relatório de fundo branco (#ffffff),
+   compacto (2 a 3 páginas) independente do ajuste de gráficos em segundo plano.
+   ========================================================================== */
+@page dossierPage {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  body.printing-dossie {
+    page: dossierPage;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  /* Ocultar tudo exceto a seção de fechamento executivo */
+  body.printing-dossie > .container-fluid > *:not(#secaoFechamentoExecutivo),
+  body.printing-dossie .header-bar-unificado,
+  body.printing-dossie #gridKpisPrincipais,
+  body.printing-dossie #secaoPainelPrincipal,
+  body.printing-dossie #secaoRoteirizador,
+  body.printing-dossie #secaoMatrizes,
+  body.printing-dossie #secaoAuditoria,
+  body.printing-dossie #mapTooltip,
+  body.printing-dossie footer,
+  body.printing-dossie .footer,
+  body.printing-dossie .rodape,
+  body.printing-dossie .modal,
+  body.printing-dossie .modal-backdrop {
+    display: none !important;
+  }
+
+  /* Exibir seção principal de fechamento em fundo branco */
+  body.printing-dossie #secaoFechamentoExecutivo {
+    display: block !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Ocultar controles interativos e botões */
+  body.printing-dossie #seletorMesFechamento,
+  body.printing-dossie button,
+  body.printing-dossie .btn,
+  body.printing-dossie select,
+  body.printing-dossie input,
+  body.printing-dossie .dossie-pareceres-vazio,
+  body.printing-dossie .badge-warning:has-text,
+  body.printing-dossie [onclick*="abrirModalParecer"],
+  body.printing-dossie [onclick*="emitirRelatorioFechamentoExecutivo"] {
+    display: none !important;
+  }
+
+  /* Topo executivo impresso */
+  body.printing-dossie #secaoFechamentoExecutivo > .d-flex.border-bottom {
+    border-bottom: 2px solid #cbd5e1 !important;
+    padding-bottom: 6px !important;
+    margin-bottom: 12px !important;
+  }
+  body.printing-dossie #secaoFechamentoExecutivo h5 {
+    color: #0f172a !important;
+    font-size: 13pt !important;
+  }
+  body.printing-dossie #secaoFechamentoExecutivo h5 i {
+    color: #10b981 !important;
+  }
+  body.printing-dossie #secaoFechamentoExecutivo h5 + span,
+  body.printing-dossie #secaoFechamentoExecutivo .text-muted,
+  body.printing-dossie #secaoFechamentoExecutivo .text-white-50 {
+    color: #475569 !important;
+  }
+
+  /* Cards executivos e seções com fundo branco, sem sombra */
+  body.printing-dossie .card-exec-dark,
+  body.printing-dossie .parecer-manual-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Títulos e divisórias internas dos cards */
+  body.printing-dossie .card-exec-dark h6,
+  body.printing-dossie .parecer-manual-card h6,
+  body.printing-dossie .card-exec-dark strong.text-white {
+    color: #0f172a !important;
+  }
+  body.printing-dossie .card-exec-dark .border-secondary,
+  body.printing-dossie .parecer-manual-card .border-secondary {
+    border-color: #e2e8f0 !important;
+  }
+
+  /* Barra lateral esquerda de 4px colorida conforme o status */
+  body.printing-dossie .glow-verde {
+    border: 1px solid #cbd5e1 !important;
+    border-left: 4px solid #10b981 !important;
+  }
+  body.printing-dossie .glow-azul {
+    border: 1px solid #cbd5e1 !important;
+    border-left: 4px solid #0ea5e9 !important;
+  }
+  body.printing-dossie .glow-vermelho {
+    border: 1px solid #cbd5e1 !important;
+    border-left: 4px solid #ef4444 !important;
+  }
+  body.printing-dossie .glow-laranja {
+    border: 1px solid #cbd5e1 !important;
+    border-left: 4px solid #f59e0b !important;
+  }
+
+  /* Indicadores numéricos executivos */
+  body.printing-dossie .num-kpi-grande {
+    font-size: 1.45rem !important;
+    text-shadow: none !important;
+  }
+  body.printing-dossie .num-neon-verde {
+    color: #10b981 !important;
+    text-shadow: none !important;
+  }
+  body.printing-dossie .num-neon-azul {
+    color: #0ea5e9 !important;
+    text-shadow: none !important;
+  }
+  body.printing-dossie .num-neon-branco {
+    color: #0f172a !important;
+    text-shadow: none !important;
+  }
+
+  /* Sub-cards e caixas informativas internas */
+  body.printing-dossie .p-2.rounded.bg-dark,
+  body.printing-dossie .parecer-manual-indicador {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+  body.printing-dossie .p-2.rounded.bg-dark .text-white,
+  body.printing-dossie .p-2.rounded.bg-dark .fs-6 {
+    color: #0f172a !important;
+  }
+  body.printing-dossie .parecer-manual-subtitulo {
+    color: #b45309 !important;
+  }
+  body.printing-dossie .parecer-manual-texto {
+    color: #334155 !important;
+  }
+  body.printing-dossie .parecer-manual-valor {
+    color: #b45309 !important;
+  }
+
+  /* Badges executivas impressas */
+  body.printing-dossie .badge.bg-dark {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  /* Listas com remoção de scroll e max-height para exibir tudo */
+  body.printing-dossie .card-exec-dark[style*="max-height"] {
+    max-height: none !important;
+    height: auto !important;
+  }
+  body.printing-dossie [style*="overflow-y: auto"],
+  body.printing-dossie [style*="overflow-y:auto"] {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+
+  /* Desvios do mês (Glosas) em fundo claro com borda e barra esquerda vermelha */
+  body.printing-dossie .card-exec-dark.glow-vermelho .p-2.border.rounded {
+    background: #fef2f2 !important;
+    border: 1px solid #fecaca !important;
+    border-left: 4px solid #ef4444 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin-bottom: 4px !important;
+  }
+  body.printing-dossie .card-exec-dark.glow-vermelho .p-2.border.rounded strong.text-white {
+    color: #991b1b !important;
+  }
+  body.printing-dossie .card-exec-dark.glow-vermelho .p-2.border.rounded .text-white-50 {
+    color: #64748b !important;
+  }
+
+  /* Foco de Compras (Renovação SLA) em fundo claro com borda e barra esquerda âmbar */
+  body.printing-dossie .card-exec-dark.glow-laranja .p-2.border.rounded {
+    background: #fffbeb !important;
+    border: 1px solid #fde68a !important;
+    border-left: 4px solid #f59e0b !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin-bottom: 4px !important;
+  }
+  body.printing-dossie .card-exec-dark.glow-laranja .p-2.border.rounded strong.text-white {
+    color: #92400e !important;
+  }
+  body.printing-dossie .card-exec-dark.glow-laranja .p-2.border.rounded .text-white-50 {
+    color: #64748b !important;
+  }
+
+  /* Tabelas analíticas compactas e com legibilidade para impressão */
+  body.printing-dossie .table-responsive {
+    overflow: visible !important;
+  }
+  body.printing-dossie .tabela-fechamento-dark {
+    width: 100% !important;
+    color: #0f172a !important;
+    border-collapse: collapse !important;
+  }
+  body.printing-dossie .tabela-fechamento-dark thead th {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-bottom: 2px solid #94a3b8 !important;
+    font-size: 8pt !important;
+    padding: 3px 5px !important;
+    text-transform: uppercase !important;
+  }
+  body.printing-dossie .tabela-fechamento-dark tbody td {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #e2e8f0 !important;
+    font-size: 8pt !important;
+    padding: 3px 5px !important;
+  }
+  body.printing-dossie .tabela-fechamento-dark tbody td strong,
+  body.printing-dossie .tabela-fechamento-dark tbody td .text-white,
+  body.printing-dossie .tabela-fechamento-dark tbody td[style*="color: #f8fafc"] {
+    color: #0f172a !important;
+  }
+  body.printing-dossie .tabela-fechamento-dark tbody td .badge.bg-dark {
+    background: #e2e8f0 !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  /* Evitar quebra no meio de cards e linhas */
+  body.printing-dossie .card-exec-dark,
+  body.printing-dossie .tabela-fechamento-dark tr,
+  body.printing-dossie .parecer-manual-card,
+  body.printing-dossie .cards-fechamento-principais > div {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Gráfico de evolução compacto */
+  body.printing-dossie #graficoEvolucaoSavings {
+    min-height: 190px !important;
+    max-height: 220px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
+/* ==========================================================================
+   CORREÇÃO: FORÇA DESTRUIÇÃO DE TOOLTIPS FANTASMAS (APEXCHARTS)
+   ========================================================================== */
+.apexcharts-canvas:not(:hover) .apexcharts-tooltip,
+.apexcharts-canvas:not(:hover) .apexcharts-xaxistooltip,
+.apexcharts-canvas:not(:hover) .apexcharts-marker {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    display: none !important;
+    transition: none !important;
+}
+
+/* ==========================================================================
+   LEGENDA APEXCHARTS: MARCADORES CIRCULARES FIXOS & LIMPEZA DE OVERFLOW
+   ========================================================================== */
+.apexcharts-legend {
+    overflow: visible !important;
+    max-height: none !important;
+}
+
+.apexcharts-legend-marker {
+    display: inline-block !important;
+    width: 11px !important;
+    height: 11px !important;
+    border-radius: 50% !important;
+    margin-right: 6px !important;
+    vertical-align: middle !important;
+}
+
+.apexcharts-legend-marker svg {
+    display: none !important;
+}
+
+.apexcharts-legend-series[seriesname*="Saving"] .apexcharts-legend-marker {
+    background-color: #22c55e !important;
+}
+
+.apexcharts-legend-series[seriesname*="Spread"] .apexcharts-legend-marker {
+    background-color: #38bdf8 !important;
+}
