@@ -33,7 +33,7 @@ body {
   overflow-x: hidden;
 }
 
-/* CABEÇALHO UNIFICADO & BARRA SUPERIOR MESTRE (FAIXA FULL-BLEED COM CORTE DIRETO) */
+/* CABEÇALHO UNIFICADO & BARRA SUPERIOR MESTRE (FAIXA VERDE FULL-BLEED + CARD BRANCO LOGOS) */
 .header-bar-unificado {
   position: relative;
   isolation: isolate;
@@ -44,19 +44,13 @@ body {
   gap: 14px;
   width: calc(100% + 32px);
   margin: 0 -16px 14px -16px;
-  min-height: 60px;
-  padding: 8px 20px;
+  min-height: 62px;
+  padding: 7px 20px;
   border-radius: 0;
   border: none;
-  border-bottom: 1px solid rgba(12, 56, 37, 0.35);
-  background: linear-gradient(
-    90deg,
-    #ffffff 0px,
-    #ffffff 204px,
-    #12442f 204px,
-    #0c3825 100%
-  );
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+  border-bottom: 1px solid #072216;
+  background: linear-gradient(180deg, #164e36 0%, #103c29 55%, #0b2f1f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.14);
 }
 
 .header-brand-cluster {
@@ -66,11 +60,15 @@ body {
   align-items: center;
   gap: 10px;
   flex: 0 0 auto;
-  padding-right: 12px;
+  background: #ffffff;
+  padding: 5px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 #ffffff;
 }
 
 .brand-logo-cargo {
-  height: 36px;
+  height: 34px;
   width: auto;
   object-fit: contain;
 }
@@ -78,14 +76,14 @@ body {
 .brand-divider {
   display: inline-block;
   width: 1.5px;
-  height: 28px;
+  height: 26px;
   background: #cbd5e1;
   flex-shrink: 0;
 }
 
 .brand-logo-voctt {
-  height: 36px;
-  width: 36px;
+  height: 34px;
+  width: 34px;
   object-fit: contain;
   border-radius: 50%;
   border: 1.5px solid #cbd5e1;
@@ -111,21 +109,23 @@ body {
 }
 
 .header-controls-cluster .form-select {
-  background-color: rgba(255, 255, 255, 0.13);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.10) 100%);
   border: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom-color: rgba(4, 22, 14, 0.65);
   color: #ffffff;
   font-size: 0.74rem;
   font-weight: 600;
-  padding: 4px 26px 4px 9px;
+  padding: 5px 26px 5px 10px;
   min-width: 175px;
-  border-radius: 7px;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 5px rgba(0, 0, 0, 0.24);
 }
 
 .header-controls-cluster .form-select:focus {
-  background-color: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.52);
   color: #ffffff;
-  box-shadow: 0 0 0 0.15rem rgba(34, 197, 94, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 0.15rem rgba(34, 197, 94, 0.28);
 }
 
 .header-controls-cluster .form-select option {
@@ -135,7 +135,7 @@ body {
 
 .cockpit-modos {
   align-self: center;
-  padding-bottom: 0 !important;
+  padding: 2px 1px 4px 1px !important;
   margin-bottom: 0;
   min-width: 0;
 }
@@ -145,29 +145,52 @@ body {
   margin-block: 0;
 }
 
+/* BOTÕES DA BARRA SUPERIOR COM RELEVO 3D TÁTIL */
 .btn-toggle-tipo {
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 2px solid rgba(3, 18, 11, 0.72);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+  color: #f1f5f9;
   font-size: 0.71rem;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 20px;
-  transition: all 0.2s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 3px 6px rgba(0, 0, 0, 0.28),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s ease, color 0.18s ease;
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
   flex-shrink: 0;
 }
-.btn-toggle-tipo.active {
-  background: #22c55e !important;
-  color: #052e16 !important;
-  border-color: #22c55e !important;
-  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.4);
-}
 .btn-toggle-tipo:hover:not(.active) {
-  background: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.12) 100%);
   color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.38);
+  border-bottom-color: rgba(3, 18, 11, 0.80);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 5px 10px rgba(0, 0, 0, 0.34),
+    0 2px 3px rgba(0, 0, 0, 0.40);
+}
+.btn-toggle-tipo:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.btn-toggle-tipo.active {
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 55%, #16a34a 100%) !important;
+  color: #042411 !important;
+  border-color: #86efac !important;
+  border-bottom: 2px solid #14532d !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 4px 10px rgba(22, 163, 74, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.32) !important;
 }
 
 .btn-sync-discreto {
@@ -175,21 +198,36 @@ body {
   align-items: center;
   gap: 5px;
   flex: 0 0 auto;
-  background: rgba(255, 255, 255, 0.10);
-  color: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.07) 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 2px solid rgba(3, 18, 11, 0.72);
   font-size: 0.68rem;
   font-weight: 600;
-  padding: 4px 9px;
-  border-radius: 6px;
+  padding: 5px 10px;
+  border-radius: 7px;
   white-space: nowrap;
-  transition: all 0.18s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 3px 6px rgba(0, 0, 0, 0.28),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s ease;
 }
 .btn-sync-discreto:hover,
 .btn-sync-discreto:focus-visible {
-  background: rgba(255, 255, 255, 0.20);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.12) 100%);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.42);
+  border-color: rgba(255, 255, 255, 0.40);
+  border-bottom-color: rgba(3, 18, 11, 0.80);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 5px 10px rgba(0, 0, 0, 0.34),
+    0 2px 3px rgba(0, 0, 0, 0.40);
+}
+.btn-sync-discreto:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 .btn-sync-discreto:disabled {
   opacity: 0.65;
@@ -199,13 +237,6 @@ body {
 @media (max-width: 1399.98px) {
   .header-bar-unificado {
     flex-wrap: wrap;
-    background: linear-gradient(
-      180deg,
-      #ffffff 0px,
-      #ffffff 50px,
-      #12442f 50px,
-      #0c3825 100%
-    );
   }
   .header-controls-cluster {
     width: 100%;
@@ -782,20 +813,28 @@ body {
   margin: 8px 0;
   padding: 7px 10px;
   color: #1c483a;
-  background: #f1f8f4;
-  border: 1px solid #cbded2;
-  border-radius: 6px;
+  background: linear-gradient(180deg, #f8fcfa 0%, #ebf5ef 100%);
+  border: 1px solid #c3dccb;
+  border-bottom: 2px solid #9ab9a5;
+  border-radius: 7px;
   font-size: 0.72rem;
   font-weight: 600;
   text-align: center;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgba(15, 23, 42, 0.06);
+  transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.14s ease;
 }
 .btn-expandir-postos-externos:hover,
 .btn-expandir-postos-externos:focus-visible {
-  background: #e5f2e9;
+  background: linear-gradient(180deg, #eff8f2 0%, #dff0e5 100%);
   border-color: #9ab9a5;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 8px rgba(15, 23, 42, 0.10);
   outline: 2px solid rgba(28, 72, 58, 0.16);
   outline-offset: 1px;
+}
+.btn-expandir-postos-externos:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
 }
 .btn-expandir-postos-externos[hidden] {
   display: none;
@@ -1452,44 +1491,61 @@ body {
 }
 .btn-sync:hover { background: var(--cargosoft-green-hover); color: #ffffff; }
 
+/* BOTÕES DE TRATATIVA SÓLIDOS COM RELEVO 3D */
 .btn-tratativa {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #1c483a;
-  border: 1px solid #14352a;
+  background: linear-gradient(180deg, #235847 0%, #1c483a 100%);
+  border: 1px solid #1c483a;
+  border-bottom: 2px solid #0e261e;
   color: #ffffff;
   font-size: 0.70rem;
   font-weight: 700;
-  padding: 4px 9px;
-  border-radius: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
   white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
-  transition: all 0.15s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 2px 5px rgba(15, 23, 42, 0.22);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
 }
 .btn-tratativa:hover {
-  background: #14352a;
+  background: linear-gradient(180deg, #1c483a 0%, #14352a 100%);
   color: #ffffff;
-  border-color: #0e261e;
+  border-color: #14352a;
+  border-bottom-color: #091813;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 4px 8px rgba(15, 23, 42, 0.28);
+}
+.btn-tratativa:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 .btn-tratativa.tratativa-recente {
-  background: #15803d;
-  border-color: #166534;
+  background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+  border-color: #15803d;
+  border-bottom: 2px solid #14532d;
   color: #ffffff;
 }
 .btn-tratativa.tratativa-recente:hover {
-  background: #166534;
-  border-color: #14532d;
+  background: linear-gradient(180deg, #15803d 0%, #166534 100%);
+  border-color: #166534;
+  border-bottom-color: #0f3d21;
   color: #ffffff;
 }
 .btn-tratativa.tratativa-atrasada {
-  background: #d97706;
-  border-color: #b45309;
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  border-color: #d97706;
+  border-bottom: 2px solid #92400e;
   color: #ffffff;
 }
 .btn-tratativa.tratativa-atrasada:hover {
-  background: #b45309;
-  border-color: #92400e;
+  background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+  border-color: #b45309;
+  border-bottom-color: #78350f;
   color: #ffffff;
 }
 
