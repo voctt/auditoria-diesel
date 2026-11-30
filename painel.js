@@ -337,6 +337,81 @@ function definirCardAnpBrasilIndisponivel() {
   if (elSub) elSub.innerHTML = `<i class="bi bi-exclamation-circle me-1"></i>Sem publicação localizada`;
 }
 
+function sincronizarDropdownCompetencia() {
+  const selectMes = document.getElementById('filtroMesAno');
+  const lblAtiva = document.getElementById('lblCompetenciaAtiva');
+  const listaMenu = document.getElementById('listaCompetenciaCustom');
+  if (!selectMes || !lblAtiva || !listaMenu) return;
+
+  const opcoes = Array.from(selectMes.options);
+  const valorAtual = selectMes.value || (opcoes[0]?.value ?? '');
+  const opcaoSelecionada = opcoes.find(o => o.value === valorAtual) || opcoes[0];
+
+  lblAtiva.textContent = opcaoSelecionada ? opcaoSelecionada.textContent : 'Selecionar...';
+
+  listaMenu.innerHTML = opcoes.map(opt => {
+    const ativo = opt.value === valorAtual;
+    return `
+      <button type="button" role="option" aria-selected="${ativo}" class="competencia-dropdown-item${ativo ? ' ativo' : ''}" data-valor="${escaparTextoHtml(opt.value)}" onclick="selecionarCompetenciaCustom('${escaparTextoHtml(opt.value)}')">
+        <span>${escaparTextoHtml(opt.textContent)}</span>
+        ${ativo ? '<i class="bi bi-check2" aria-hidden="true"></i>' : ''}
+      </button>
+    `;
+  }).join('');
+}
+
+function fecharDropdownCompetencia() {
+  const wrapper = document.getElementById('dropdownCompetenciaCustom');
+  const btn = document.getElementById('btnCompetenciaCustom');
+  const menu = document.getElementById('listaCompetenciaCustom');
+  if (!wrapper || !btn || !menu) return;
+
+  wrapper.classList.remove('aberto');
+  btn.setAttribute('aria-expanded', 'false');
+  menu.hidden = true;
+}
+
+function alternarDropdownCompetencia(event) {
+  if (event) event.stopPropagation();
+  const wrapper = document.getElementById('dropdownCompetenciaCustom');
+  const btn = document.getElementById('btnCompetenciaCustom');
+  const menu = document.getElementById('listaCompetenciaCustom');
+  if (!wrapper || !btn || !menu) return;
+
+  const abrir = menu.hidden;
+  if (abrir) {
+    sincronizarDropdownCompetencia();
+    wrapper.classList.add('aberto');
+    btn.setAttribute('aria-expanded', 'true');
+    menu.hidden = false;
+  } else {
+    fecharDropdownCompetencia();
+  }
+}
+
+function selecionarCompetenciaCustom(valor) {
+  const selectMes = document.getElementById('filtroMesAno');
+  if (!selectMes) return;
+
+  selectMes.value = valor;
+  sincronizarDropdownCompetencia();
+  fecharDropdownCompetencia();
+  processarPainel();
+}
+
+document.addEventListener('click', event => {
+  const wrapper = document.getElementById('dropdownCompetenciaCustom');
+  if (wrapper && !wrapper.contains(event.target)) {
+    fecharDropdownCompetencia();
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    fecharDropdownCompetencia();
+  }
+});
+
 function popularFiltrosDinamicos() {
   const meses = [...new Set(baseRegistrosMensais.map(d => d.MES_ANO).filter(Boolean))].sort().reverse();
   const selectMes = document.getElementById('filtroMesAno');
@@ -357,6 +432,8 @@ function popularFiltrosDinamicos() {
       opt.innerText = `${nomesMes[mes] || mes}/${ano} (Competência)`;
       selectMes.appendChild(opt);
     });
+
+    sincronizarDropdownCompetencia();
   }
 
   const ufsUnicas = [...new Set(baseRegistrosMensais.map(d => d.UF_POSTO).filter(Boolean))].sort();
@@ -1071,12 +1148,13 @@ function gerarHtmlExtremoConsolidado(extremo, tipo, posicao, classeCor, rotulo, 
   const uf = escaparTextoHtml(extremo?.uf || '--');
   const preco = extremo ? `R$ ${extremo.preco.toFixed(3).replace('.', ',')}` : '--';
   const titulo = escaparTextoHtml(`${rotulo}: ${posto} (${uf}) · ${preco}`);
+  const classePosicao = posicao === 'segundo' ? ' kpi-extremo-split-garagem' : '';
   const separador = posicao === 'segundo'
     ? (exibirDivisoria ? ' kpi-extremo-split-separador' : ' kpi-extremo-split-sem-divisoria')
     : '';
 
   return `
-    <div class="kpi-val-split kpi-extremo-split${separador} ${classeCor}" title="${titulo}" aria-label="${titulo}">
+    <div class="kpi-val-split kpi-extremo-split${classePosicao}${separador} ${classeCor}" title="${titulo}" aria-label="${titulo}">
       ${extremo && mostrarSilhueta ? gerarSilhuetaUfSvg(extremo.uf, true) : ''}
       <div class="kpi-extremo-split-top">
         <span class="kpi-extremo-identificacao">
