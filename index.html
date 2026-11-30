@@ -123,14 +123,26 @@
 
       <div class="col-12 col-xl-4">
         <div class="kpi-dashboard-rail kpi-dashboard-rail-referencias">
-          <div class="kpi-reference-row">
+          <div class="kpi-reference-row kpi-reference-row-topo">
             <div class="card-kpi card-kpi-media">
               <div class="d-flex justify-content-between align-items-center">
                 <div class="kpi-label mb-0" id="cardPrecoMedioLabel">PREÇO MÉDIO ACUMULADO</div>
                 <i class="bi bi-speedometer2 kpi-card-icon" aria-hidden="true"></i>
               </div>
-              <div class="my-auto py-2">
-                <div class="kpi-val-grande text-success" id="cardPrecoMedio">R$ --</div>
+              <div class="kpi-media-corpo my-auto py-1">
+                <div class="kpi-media-principal">
+                  <div class="kpi-val-grande" id="cardPrecoMedio">R$ --</div>
+                </div>
+                <div class="kpi-media-split" id="cardPrecoMedioSplit">
+                  <div class="kpi-media-pill kpi-media-pill-rota" title="Média ponderada em Rota Rodoviária (Externo)">
+                    <span class="kpi-media-pill-tag"><i class="bi bi-truck"></i> Rota</span>
+                    <span class="kpi-media-pill-val" id="cardPmRota">R$ --</span>
+                  </div>
+                  <div class="kpi-media-pill kpi-media-pill-interno" title="Média ponderada em Tanques Próprios (Interno)">
+                    <span class="kpi-media-pill-tag"><i class="bi bi-fuel-pump-fill"></i> Garagem</span>
+                    <span class="kpi-media-pill-val" id="cardPmInterno">R$ --</span>
+                  </div>
+                </div>
               </div>
               <div class="kpi-sub text-truncate" id="cardPrecoMedioSub">Média acumulada no período</div>
             </div>
