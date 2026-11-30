@@ -33,7 +33,7 @@ body {
   overflow-x: hidden;
 }
 
-/* CABEÇALHO UNIFICADO & BARRA SUPERIOR MESTRE (FAIXA FULL-BLEED DE FORA A FORA) */
+/* CABEÇALHO UNIFICADO & BARRA SUPERIOR MESTRE (FAIXA FULL-BLEED COM CORTE DIRETO) */
 .header-bar-unificado {
   position: relative;
   isolation: isolate;
@@ -51,11 +51,9 @@ body {
   border-bottom: 1px solid rgba(12, 56, 37, 0.35);
   background: linear-gradient(
     90deg,
-    #ffffff 0%,
-    #ffffff 185px,
-    #e6f0ec 230px,
-    #19553c 295px,
-    #12442f 60%,
+    #ffffff 0px,
+    #ffffff 204px,
+    #12442f 204px,
     #0c3825 100%
   );
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
@@ -68,7 +66,7 @@ body {
   align-items: center;
   gap: 10px;
   flex: 0 0 auto;
-  padding-right: 8px;
+  padding-right: 12px;
 }
 
 .brand-logo-cargo {
@@ -205,7 +203,7 @@ body {
       180deg,
       #ffffff 0px,
       #ffffff 50px,
-      #144a33 52px,
+      #12442f 50px,
       #0c3825 100%
     );
   }
