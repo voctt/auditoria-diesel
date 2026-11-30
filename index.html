@@ -48,10 +48,17 @@
 
       <div class="header-controls-cluster">
         <div class="header-competencia-box">
-          <label for="filtroMesAno" class="small fw-bold text-white-50 text-uppercase mb-0" style="font-size: 0.65rem; white-space: nowrap;">
+          <label for="btnCompetenciaCustom" class="small fw-bold text-white-50 text-uppercase mb-0" style="font-size: 0.65rem; white-space: nowrap;">
             <i class="bi bi-calendar3 me-1"></i> Competência:
           </label>
-          <select id="filtroMesAno" class="form-select form-select-sm" onchange="processarPainel()">
+          <div class="competencia-dropdown" id="dropdownCompetenciaCustom">
+            <button type="button" id="btnCompetenciaCustom" class="competencia-dropdown-btn" aria-haspopup="listbox" aria-expanded="false" onclick="alternarDropdownCompetencia(event)">
+              <span id="lblCompetenciaAtiva">Carregando...</span>
+              <i class="bi bi-chevron-down competencia-dropdown-caret" aria-hidden="true"></i>
+            </button>
+            <div id="listaCompetenciaCustom" class="competencia-dropdown-menu" role="listbox" hidden></div>
+          </div>
+          <select id="filtroMesAno" class="d-none" aria-hidden="true" tabindex="-1" onchange="processarPainel()">
           </select>
         </div>
 
