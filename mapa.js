@@ -101,7 +101,7 @@ async function inicializarMiniMapaBrasil() {
   }
 }
 
-const CORES_CONCENTRACAO_MAPA = ['#4ade80', '#22c55e', '#1c483a', '#062316'];
+const CORES_CONCENTRACAO_MAPA = ['#bae6fd', '#56a3c7', '#1d6382', '#0f3447'];
 
 function calcularFaixasConcentracao(min, max) {
   if (!Number.isFinite(min) || !Number.isFinite(max) || min <= 0 || max <= 0) {
@@ -185,10 +185,15 @@ function atualizarLegendaConcentracao(min, max) {
   legenda.innerHTML = faixas.map((f, indice) => {
     const inicioRotulo = formatarVolumeFaixa(f.min);
     const fimRotulo = formatarVolumeFaixa(f.max);
-    const textoRotulo = `${inicioRotulo} a ${fimRotulo}`;
-    const textoTooltip = `${Math.round(f.min).toLocaleString('pt-BR')} até ${Math.round(f.max).toLocaleString('pt-BR')} L`;
+    let textoRotulo = `${inicioRotulo}–${fimRotulo}`;
+    if (indice === 0) textoRotulo = `≤${fimRotulo}`;
+    else if (indice === faixas.length - 1) textoRotulo = `>${inicioRotulo}`;
 
-    return `<span class="d-inline-flex align-items-center text-muted me-1" title="${textoTooltip}"><span class="legend-indicator" style="background:${f.cor};"></span>${textoRotulo}</span>`;
+    const textoTooltip = indice === faixas.length - 1
+      ? `Acima de ${Math.round(f.min).toLocaleString('pt-BR')} L`
+      : `${Math.round(f.min).toLocaleString('pt-BR')} até ${Math.round(f.max).toLocaleString('pt-BR')} L`;
+
+    return `<span class="legenda-faixa-item text-muted" title="${textoTooltip}"><span class="legend-indicator" style="background:${f.cor};"></span>${textoRotulo}</span>`;
   }).join('');
 }
 
@@ -247,11 +252,11 @@ function gerarConteudoTooltipUf(uf) {
 
     return `
       <div style="font-size:0.75rem; line-height: 1.35; padding: 2px; min-width: 185px;">
-        <strong style="color: #22c55e;">SP &bull; Resumo Operacional</strong><br>
+        <strong style="color: #38bdf8;">SP &bull; Resumo Operacional</strong><br>
         Total: <b>${Math.round(totalSp).toLocaleString('pt-BR')} L</b><br>
-        <span style="color:#86efac;">Barueri (Garagem):</span> ${Math.round(litBarueri).toLocaleString('pt-BR')} L ${medBarueri > 0 ? '(R$ ' + medBarueri.toFixed(3) + ')' : ''}<br>
-        <span style="color:#86efac;">Ribeirão (Garagem):</span> ${Math.round(litRibeirao).toLocaleString('pt-BR')} L ${medRibeirao > 0 ? '(R$ ' + medRibeirao.toFixed(3) + ')' : ''}<br>
-        <span style="color:#86efac;">Outras garagens:</span> ${Math.round(litrosOutrasGaragensSp).toLocaleString('pt-BR')} L ${medioOutrasGaragensSp > 0 ? '(R$ ' + medioOutrasGaragensSp.toFixed(3) + ')' : ''}<br>
+        <span style="color:#7dd3fc;">Barueri (Garagem):</span> ${Math.round(litBarueri).toLocaleString('pt-BR')} L ${medBarueri > 0 ? '(R$ ' + medBarueri.toFixed(3) + ')' : ''}<br>
+        <span style="color:#7dd3fc;">Ribeirão (Garagem):</span> ${Math.round(litRibeirao).toLocaleString('pt-BR')} L ${medRibeirao > 0 ? '(R$ ' + medRibeirao.toFixed(3) + ')' : ''}<br>
+        <span style="color:#7dd3fc;">Outras garagens:</span> ${Math.round(litrosOutrasGaragensSp).toLocaleString('pt-BR')} L ${medioOutrasGaragensSp > 0 ? '(R$ ' + medioOutrasGaragensSp.toFixed(3) + ')' : ''}<br>
         <span style="color:#fdba74;">Rota Rodoviária:</span> ${Math.round(litExterno).toLocaleString('pt-BR')} L ${medExterno > 0 ? '(R$ ' + medExterno.toFixed(3) + ')' : ''}
       </div>
     `;
@@ -269,9 +274,9 @@ function gerarConteudoTooltipUf(uf) {
 
   return `
     <div style="font-size:0.75rem; line-height: 1.35; padding: 2px; min-width: 175px;">
-      <strong style="color: #22c55e;">${uf} &bull; Resumo Operacional</strong><br>
+      <strong style="color: #38bdf8;">${uf} &bull; Resumo Operacional</strong><br>
       Total: <b>${Math.round(totalL).toLocaleString('pt-BR')} L</b><br>
-      <span style="color:#86efac;">Tanques Próprios:</span> ${Math.round(litInterno).toLocaleString('pt-BR')} L ${medInterno > 0 ? '(R$ ' + medInterno.toFixed(3) + ')' : ''}<br>
+      <span style="color:#7dd3fc;">Tanques Próprios:</span> ${Math.round(litInterno).toLocaleString('pt-BR')} L ${medInterno > 0 ? '(R$ ' + medInterno.toFixed(3) + ')' : ''}<br>
       <span style="color:#fdba74;">Rota Rodoviária:</span> ${Math.round(litExterno).toLocaleString('pt-BR')} L ${medExterno > 0 ? '(R$ ' + medExterno.toFixed(3) + ')' : ''}
     </div>
   `;
