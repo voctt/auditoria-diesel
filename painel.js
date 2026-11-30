@@ -185,7 +185,7 @@ async function buscarDadosAnpFirestore() {
 async function carregarDados() {
   const btn = document.getElementById('btnSincronizar');
   if (btn) {
-    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Buscando...`;
+    btn.innerHTML = `<span class="spinner-border spinner-border-sm"></span> <span>Buscando...</span>`;
     btn.disabled = true;
   }
 
@@ -230,7 +230,7 @@ async function carregarDados() {
     }
   } finally {
     if (btn) {
-      btn.innerHTML = `<i class="bi bi-arrow-repeat me-1"></i> Sincronizar Base KMM`;
+      btn.innerHTML = `<i class="bi bi-arrow-repeat"></i> <span>Sincronizar KMM</span>`;
       btn.disabled = false;
     }
   }
@@ -1021,7 +1021,7 @@ function gerarSilhuetaUfSvg(uf, compacta = false, classeAdicional = '') {
 
   const largura = 140;
   const altura = 100;
-  const margem = 8;
+  const margem = 6;
   const longitudes = pontos.map(ponto => ponto[0]);
   const latitudes = pontos.map(ponto => ponto[1]);
   const minLon = Math.min(...longitudes);
@@ -1065,13 +1065,15 @@ function escaparTextoHtml(valor) {
   })[caractere]);
 }
 
-function gerarHtmlExtremoConsolidado(extremo, tipo, posicao, classeCor, rotulo, mostrarSilhueta = true) {
+function gerarHtmlExtremoConsolidado(extremo, tipo, posicao, classeCor, rotulo, mostrarSilhueta = true, exibirDivisoria = true) {
   const ehRota = tipo === 'ROTA';
   const posto = escaparTextoHtml(extremo?.posto || 'Sem posto com preço válido');
   const uf = escaparTextoHtml(extremo?.uf || '--');
   const preco = extremo ? `R$ ${extremo.preco.toFixed(3).replace('.', ',')}` : '--';
   const titulo = escaparTextoHtml(`${rotulo}: ${posto} (${uf}) · ${preco}`);
-  const separador = posicao === 'segundo' ? ' kpi-extremo-split-separador' : '';
+  const separador = posicao === 'segundo'
+    ? (exibirDivisoria ? ' kpi-extremo-split-separador' : ' kpi-extremo-split-sem-divisoria')
+    : '';
 
   return `
     <div class="kpi-val-split kpi-extremo-split${separador} ${classeCor}" title="${titulo}" aria-label="${titulo}">
@@ -1202,16 +1204,16 @@ function atualizarCardsExtremosSemPonderada(todosRegistros, mesSel) {
 
     const extRota = extrairExtremos(rotaRegs);
     const extInterno = extrairExtremos(internoRegs);
-    const ufMaiorCompartilhada = extRota.max?.uf && extRota.max.uf === extInterno.max?.uf;
-    const ufMenorCompartilhada = extRota.min?.uf && extRota.min.uf === extInterno.min?.uf;
+    const ufMaiorCompartilhada = Boolean(extRota.max?.uf && extRota.max.uf === extInterno.max?.uf);
+    const ufMenorCompartilhada = Boolean(extRota.min?.uf && extRota.min.uf === extInterno.min?.uf);
 
     if (extRota.max || extInterno.max) {
       containerMaior.innerHTML = `
         ${ufMaiorCompartilhada ? gerarSilhuetaUfSvg(extRota.max.uf, false, 'kpi-uf-silhueta-compartilhada') : ''}
-        ${gerarHtmlExtremoConsolidado(extRota.max, 'ROTA', 'primeiro', 'text-danger', 'Pico Rota', !ufMaiorCompartilhada)}
-        ${gerarHtmlExtremoConsolidado(extInterno.max, 'GARAGEM', 'segundo', 'text-danger', 'Maior Garagem', !ufMaiorCompartilhada)}
+        ${gerarHtmlExtremoConsolidado(extRota.max, 'ROTA', 'primeiro', 'text-danger', 'Pico Rota', !ufMaiorCompartilhada, !ufMaiorCompartilhada)}
+        ${gerarHtmlExtremoConsolidado(extInterno.max, 'GARAGEM', 'segundo', 'text-danger', 'Maior Garagem', !ufMaiorCompartilhada, !ufMaiorCompartilhada)}
       `;
-      containerMaior.classList.toggle('kpi-extremos-consolidados-compartilhados', Boolean(ufMaiorCompartilhada));
+      containerMaior.classList.toggle('kpi-extremos-consolidados-compartilhados', ufMaiorCompartilhada);
       if (lblMaiorSub) lblMaiorSub.innerText = mesSel === 'YTD' ? "Últimos 20 dias ativos" : "Extremos da competência";
     } else {
       containerMaior.innerHTML = `<div class="kpi-val text-danger">--</div>`;
@@ -1221,10 +1223,10 @@ function atualizarCardsExtremosSemPonderada(todosRegistros, mesSel) {
     if (extRota.min || extInterno.min) {
       containerMenor.innerHTML = `
         ${ufMenorCompartilhada ? gerarSilhuetaUfSvg(extRota.min.uf, false, 'kpi-uf-silhueta-compartilhada') : ''}
-        ${gerarHtmlExtremoConsolidado(extRota.min, 'ROTA', 'primeiro', 'text-success', 'Menor Posto Rota', !ufMenorCompartilhada)}
-        ${gerarHtmlExtremoConsolidado(extInterno.min, 'GARAGEM', 'segundo', 'text-success', 'Menor Garagem Ativa', !ufMenorCompartilhada)}
+        ${gerarHtmlExtremoConsolidado(extRota.min, 'ROTA', 'primeiro', 'text-success', 'Menor Posto Rota', !ufMenorCompartilhada, !ufMenorCompartilhada)}
+        ${gerarHtmlExtremoConsolidado(extInterno.min, 'GARAGEM', 'segundo', 'text-success', 'Menor Garagem Ativa', !ufMenorCompartilhada, !ufMenorCompartilhada)}
       `;
-      containerMenor.classList.toggle('kpi-extremos-consolidados-compartilhados', Boolean(ufMenorCompartilhada));
+      containerMenor.classList.toggle('kpi-extremos-consolidados-compartilhados', ufMenorCompartilhada);
       if (lblMenorSub) lblMenorSub.innerText = mesSel === 'YTD' ? "Últimos 20 dias ativos" : "Extremos da competência";
     } else {
       containerMenor.innerHTML = `<div class="kpi-val text-success">--</div>`;
@@ -1599,7 +1601,8 @@ function renderizarTermometroPostos(postos, mesesDisponiveis) {
 
     container.appendChild(card);
 
-    const corPago = ehInterno ? '#2563eb' : '#ea580c';
+    // Paleta padronizada forte alinhada ao card Resumo de Abastecimentos (Rota = Terracota/Laranja forte, Garagem = Azul forte)
+    const corPago = ehInterno ? '#1d6382' : '#9c5a25';
     const corAnpTracejado = '#64748b';
 
     const optionsSpark = {
@@ -1619,12 +1622,12 @@ function renderizarTermometroPostos(postos, mesesDisponiveis) {
       colors: [corPago, corAnpTracejado],
       stroke: { 
         curve: 'smooth', 
-        width: [1.2, 1.2], 
+        width: [2.2, 1.3], 
         dashArray: [0, 4]
       },
       fill: {
         type: ['solid', 'none'],
-        opacity: [0.24, 0]
+        opacity: [0.46, 0]
       },
       tooltip: {
         enabled: true,
