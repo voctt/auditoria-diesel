@@ -95,6 +95,24 @@ def criar_sessao_http():
     sessao.headers.update(HEADERS)
     return sessao
 
+def baixar_planilha_anp(sessao, url_destino):
+    """Baixa a planilha via Cloudflare Worker Proxy se configurado, ou direto como fallback."""
+    proxy_url = os.environ.get("CLOUDFLARE_PROXY_URL", "").strip().rstrip("/")
+    proxy_token = os.environ.get("CLOUDFLARE_PROXY_TOKEN", "").strip()
+
+    if proxy_url and proxy_token:
+        resp = sessao.get(
+            proxy_url,
+            params={"url": url_destino},
+            headers={"X-Proxy-Token": proxy_token},
+            timeout=180
+        )
+    else:
+        resp = sessao.get(url_destino, timeout=180)
+
+    resp.raise_for_status()
+    return resp.content
+
 def inicializar_firebase():
     if not firebase_admin._apps:
         secret_env = os.environ.get("FIREBASE_SERVICE_ACCOUNT")
@@ -111,11 +129,10 @@ def inicializar_firebase():
 
 def extrair_revenda_estados(sessao):
     print("Descarregando Revenda Semanal por Estado...")
-    resp = sessao.get(URL_REVENDA_ESTADOS, timeout=180)
-    resp.raise_for_status()
+    conteudo_xlsx = baixar_planilha_anp(sessao, URL_REVENDA_ESTADOS)
 
     # Cabecalho da planilha de Revenda Estados esta na linha 18 (skiprows=17)
-    df = pd.read_excel(io.BytesIO(resp.content), skiprows=17)
+    df = pd.read_excel(io.BytesIO(conteudo_xlsx), skiprows=17)
     df.columns = [str(c).strip().upper() for c in df.columns]
 
     col_prod = [c for c in df.columns if "PRODUTO" in c][0]
@@ -153,11 +170,10 @@ def extrair_revenda_estados(sessao):
 
 def extrair_distribuicao_estados(sessao):
     print("Descarregando Distribuicao Semanal por Estado...")
-    resp = sessao.get(URL_DISTRIBUICAO_ESTADOS, timeout=180)
-    resp.raise_for_status()
+    conteudo_xlsx = baixar_planilha_anp(sessao, URL_DISTRIBUICAO_ESTADOS)
 
     # Cabecalho da distribuicao na aba ESTADOS esta na linha 9 (skiprows=8)
-    df = pd.read_excel(io.BytesIO(resp.content), sheet_name="ESTADOS", skiprows=8)
+    df = pd.read_excel(io.BytesIO(conteudo_xlsx), sheet_name="ESTADOS", skiprows=8)
     df.columns = [str(c).strip().upper() for c in df.columns]
 
     col_prod = [c for c in df.columns if "PRODUTO" in c][0]
@@ -195,11 +211,10 @@ def extrair_distribuicao_estados(sessao):
 
 def extrair_referencia_anp_brasil(sessao):
     print("Descarregando Media Brasil (ANTT)...")
-    resp = sessao.get(URL_ANP_BRASIL, timeout=180)
-    resp.raise_for_status()
+    conteudo_xlsx = baixar_planilha_anp(sessao, URL_ANP_BRASIL)
 
     # Cabecalho da serie Brasil esta na linha 18 (skiprows=17)
-    df = pd.read_excel(io.BytesIO(resp.content), skiprows=17)
+    df = pd.read_excel(io.BytesIO(conteudo_xlsx), skiprows=17)
     df.columns = [str(c).strip().upper() for c in df.columns]
 
     col_prod = [c for c in df.columns if "PRODUTO" in c][0]
