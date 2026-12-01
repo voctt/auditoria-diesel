@@ -15,18 +15,18 @@ from firebase_admin import credentials, firestore
 # FONTES OFICIAIS ANP
 # ==============================================================================
 URL_REVENDA_ESTADOS = (
-    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/"
+    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/arquivos-precos/"
     "precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/"
     "semanal-estados-desde-2013.xlsx"
 )
 
 URL_DISTRIBUICAO_ESTADOS = (
-    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/"
+    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/arquivos-precos/"
     "pdc/semanal/combustiveis-liquidos-estados.xlsx"
 )
 
 URL_ANP_BRASIL = (
-    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/"
+    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/arquivos-precos/"
     "precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/"
     "semanal-brasil-desde-2013.xlsx"
 )
@@ -57,7 +57,7 @@ HEADERS = {
     "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
     "Accept-Encoding": "gzip, deflate, br",
     "Connection": "keep-alive",
-    "Referer": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos",
+    "Referer": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/arquivos-precos",
     "Upgrade-Insecure-Requests": "1",
     "Sec-Fetch-Dest": "document",
     "Sec-Fetch-Mode": "navigate",
