@@ -12,7 +12,7 @@ let utilizadorAutenticado = null;
   const telaLoginHtml = `
     <div id="telaBloqueioLogin">
       <div class="card-login-voctt text-center">
-        <img src="logo_voctt.png" alt="VOCTT" class="brand-logo-central">
+        <img src="Logo VOCTT Diesel.png" alt="VOCTT Diesel" class="brand-logo-central">
         
         <div class="login-subtitulo-marca">Fuel Intelligence Suite</div>
 
