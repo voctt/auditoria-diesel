@@ -1,14 +1,102 @@
 /* ==========================================================================
-   LÓGICA E INJEÇÃO VISUAL DO LOGIN - VOCTT FUEL INTELLIGENCE
+   LÓGICA E INJEÇÃO VISUAL DO LOGIN - VOCTT | FUEL INTELLIGENCE SUITE
    Controla a autenticação com Firebase Auth, validação de sessão, injeção
-   dinâmica do formulário de login e proteção de acesso às telas do sistema.
+   dinâmica do formulário de login, identificação de perfil e encerramento.
    ========================================================================== */
 
 const FIREBASE_API_KEY = "AIzaSyDT2fbjOk1TvkzJhiw_Wm5Xf9sIO1WH-PA";
+const CHAVE_SESSAO_FUEL = "voctt_fuel_usuario_auth_v1";
+
+const PERFIS_USUARIOS_FUEL = {
+  "willian.klapowsko@cargosoft.com.br": {
+    nome: "Willian Klapowsko",
+    cargo: "VOCTT • Diretoria / Admin"
+  },
+  "ivan.ias@cargosoft.com.br": {
+    nome: "Ivan",
+    cargo: "Diretoria"
+  },
+  "alexandre.caf@cargosoft.com.br": {
+    nome: "Alexandre",
+    cargo: "Gestão de Frotas"
+  },
+  "thayane.souza@cargosoft.com.br": {
+    nome: "Thayane Souza",
+    cargo: "Comercial • Diesel"
+  }
+};
+
 let utilizadorAutenticado = null;
 
-(function () {
-  // 1. Injeta o ecrã de bloqueio e o formulário de acesso no documento
+function resolverPerfilFuelPorEmail(email) {
+  const emailNorm = String(email || "").trim().toLowerCase();
+  if (PERFIS_USUARIOS_FUEL[emailNorm]) {
+    return PERFIS_USUARIOS_FUEL[emailNorm];
+  }
+
+  const prefixo = emailNorm.split("@")[0];
+  const chaveEncontrada = Object.keys(PERFIS_USUARIOS_FUEL).find(
+    (k) => k.split("@")[0] === prefixo
+  );
+  if (chaveEncontrada) {
+    return PERFIS_USUARIOS_FUEL[chaveEncontrada];
+  }
+
+  const nomeFallback = prefixo
+    ? prefixo
+        .split(".")
+        .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+        .join(" ")
+    : "Usuário Autenticado";
+
+  return {
+    nome: nomeFallback,
+    cargo: "Operação • Cargosoft"
+  };
+}
+
+function atualizarPilulaSessaoFuel(sessao) {
+  if (!sessao) return;
+  const perfil = resolverPerfilFuelPorEmail(sessao.email);
+  const elNome = document.getElementById("usuarioLogadoNome");
+  const elCargo = document.getElementById("usuarioLogadoCargo");
+
+  if (elNome) elNome.textContent = sessao.nome || perfil.nome;
+  if (elCargo) elCargo.textContent = sessao.cargo || perfil.cargo;
+}
+
+function obterSessaoSalvaFuel() {
+  if (utilizadorAutenticado) return utilizadorAutenticado;
+  try {
+    const raw = sessionStorage.getItem(CHAVE_SESSAO_FUEL);
+    if (!raw) return null;
+    const dados = JSON.parse(raw);
+    if (dados && dados.email && dados.idToken) {
+      utilizadorAutenticado = dados;
+      return dados;
+    }
+  } catch (_) {}
+  return null;
+}
+
+function salvarSessaoFuel(sessao) {
+  utilizadorAutenticado = sessao;
+  try {
+    sessionStorage.setItem(CHAVE_SESSAO_FUEL, JSON.stringify(sessao));
+  } catch (_) {}
+}
+
+function encerrarSessaoVoctt() {
+  utilizadorAutenticado = null;
+  try {
+    sessionStorage.removeItem(CHAVE_SESSAO_FUEL);
+  } catch (_) {}
+  window.location.reload();
+}
+
+function injetarTelaBloqueioFuel() {
+  if (document.getElementById("telaBloqueioLogin")) return;
+
   const telaLoginHtml = `
     <div id="telaBloqueioLogin">
       <div class="card-login-voctt text-center">
@@ -43,12 +131,29 @@ let utilizadorAutenticado = null;
     </div>
   `;
 
-  document.body.insertAdjacentHTML('afterbegin', telaLoginHtml);
+  document.body.insertAdjacentHTML("afterbegin", telaLoginHtml);
 
-  // Garante que o painel principal fica invisível antes da autenticação
-  const containerDashboard = document.querySelector('.container-fluid');
+  const containerDashboard = document.querySelector(".container-fluid");
   if (containerDashboard) {
-    containerDashboard.style.display = 'none';
+    containerDashboard.style.display = "none";
+  }
+}
+
+// 1. Inicialização imediata da guarda de sessão
+(function () {
+  const sessaoExistente = obterSessaoSalvaFuel();
+  const containerDashboard = document.querySelector(".container-fluid");
+
+  if (sessaoExistente) {
+    atualizarPilulaSessaoFuel(sessaoExistente);
+    if (containerDashboard) {
+      containerDashboard.style.display = "block";
+    }
+    if (typeof carregarDados === "function") {
+      carregarDados();
+    }
+  } else {
+    injetarTelaBloqueioFuel();
   }
 })();
 
@@ -56,17 +161,17 @@ let utilizadorAutenticado = null;
 async function executarLoginFirebase(event) {
   event.preventDefault();
 
-  const email = document.getElementById('campoEmailVoctt').value.trim();
-  const password = document.getElementById('campoSenhaVoctt').value.trim();
-  const boxErro = document.getElementById('msgErroLogin');
-  const btn = document.getElementById('btnSubmeterLogin');
-  const txtBtn = document.getElementById('txtBtnLogin');
-  const spinnerBtn = document.getElementById('spinnerBtnLogin');
+  const email = document.getElementById("campoEmailVoctt").value.trim();
+  const password = document.getElementById("campoSenhaVoctt").value.trim();
+  const boxErro = document.getElementById("msgErroLogin");
+  const btn = document.getElementById("btnSubmeterLogin");
+  const txtBtn = document.getElementById("txtBtnLogin");
+  const spinnerBtn = document.getElementById("spinnerBtnLogin");
 
-  boxErro.style.display = 'none';
+  boxErro.style.display = "none";
   btn.disabled = true;
   txtBtn.innerText = "Autenticando...";
-  spinnerBtn.style.display = 'inline-block';
+  spinnerBtn.style.display = "inline-block";
 
   try {
     const urlAuth = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_API_KEY}`;
@@ -97,39 +202,46 @@ async function executarLoginFirebase(event) {
       throw new Error(mensagemAmigavel);
     }
 
-    // Guarda os dados da sessão autenticada
-    utilizadorAutenticado = {
+    const perfil = resolverPerfilFuelPorEmail(data.email);
+
+    // Guarda os dados da sessão autenticada (mantendo email, idToken e localId)
+    const sessaoCompleta = {
       email: data.email,
       idToken: data.idToken,
-      localId: data.localId
+      localId: data.localId,
+      nome: perfil.nome,
+      cargo: perfil.cargo
     };
+
+    salvarSessaoFuel(sessaoCompleta);
+    atualizarPilulaSessaoFuel(sessaoCompleta);
 
     // Remove o ecrã de login e exibe o dashboard com os dados sincronizados
     liberarAcessoDashboard();
 
   } catch (err) {
     boxErro.innerText = err.message;
-    boxErro.style.display = 'block';
+    boxErro.style.display = "block";
   } finally {
     btn.disabled = false;
     txtBtn.innerHTML = `<i class="bi bi-shield-lock me-1"></i> Acessar Ambiente`;
-    spinnerBtn.style.display = 'none';
+    spinnerBtn.style.display = "none";
   }
 }
 
 function liberarAcessoDashboard() {
-  const tela = document.getElementById('telaBloqueioLogin');
-  const containerDashboard = document.querySelector('.container-fluid');
+  const tela = document.getElementById("telaBloqueioLogin");
+  const containerDashboard = document.querySelector(".container-fluid");
 
   if (tela) {
-    tela.style.opacity = '0';
+    tela.style.opacity = "0";
     setTimeout(() => {
       tela.remove();
       if (containerDashboard) {
-        containerDashboard.style.display = 'block';
+        containerDashboard.style.display = "block";
       }
       // Inicializa o carregamento dos abastecimentos do KMM e ANP
-      if (typeof carregarDados === 'function') {
+      if (typeof carregarDados === "function") {
         carregarDados();
       }
     }, 400);
