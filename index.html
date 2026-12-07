@@ -41,9 +41,17 @@
     <!-- CABEÇALHO UNIFICADO & BARRA SUPERIOR MESTRE -->
     <header class="header-bar-unificado mb-3">
       <div class="header-brand-cluster">
-        <img src="logo_cargo_verde.png" alt="Cargosoft" class="brand-logo-cargo">
+        <img src="logo_voctt.png" alt="VOCTT" class="brand-logo-voctt" title="VOCTT Inteligência & Consultoria de Frotas">
         <span class="brand-divider" aria-hidden="true"></span>
-        <img src="logo_voctt.png" alt="VOCTT" class="brand-logo-voctt" title="VOCTT Inteligência de Frotas">
+        <div class="brand-title-group">
+          <div class="brand-title-row">
+            <span class="brand-suite-title">VOCTT | Fuel Intelligence Suite</span>
+            <span class="brand-env-badge" title="Base operacional ativa conectada">
+              <i class="env-dot"></i> Ambiente: <strong>Cargosoft</strong>
+            </span>
+          </div>
+          <span class="brand-suite-sub">Inteligência de Abastecimento &amp; Governança Diesel</span>
+        </div>
       </div>
 
       <div class="header-controls-cluster">
@@ -90,6 +98,14 @@
           <i class="bi bi-arrow-repeat"></i>
           <span>Sincronizar KMM</span>
         </button>
+
+        <div class="user-session-pill" id="userSessionPill">
+          <div class="user-session-info">
+            <span class="user-session-nome" id="usuarioLogadoNome">--</span>
+            <span class="user-session-perfil" id="usuarioLogadoCargo">--</span>
+          </div>
+          <button type="button" class="btn-logout-topbar" id="btnSairSistema" onclick="encerrarSessaoVoctt()" title="Encerrar sessão">Sair</button>
+        </div>
       </div>
     </header>
 
@@ -506,15 +522,18 @@
     <!-- SEÇÃO 4: AUDITORIA COMERCIAL & GOVERNANÇA DE NEGOCIAÇÕES -->
     <div id="secaoAuditoriaComercial" class="panel-box p-3">
       
-      <!-- BANNER EXECUTIVO COM AS LOGOS DA CARGOSOFT E DA VOCTT -->
+      <!-- BANNER EXECUTIVO PROPRIETÁRIO VOCTT -->
       <div class="header-auditoria-banner d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div class="d-flex align-items-center gap-3">
-          <img src="logo_cargo_verde.png" alt="Cargosoft" style="height: 38px; background: rgba(255,255,255,0.92); padding: 3px 6px; border-radius: 6px;">
+          <img src="logo_voctt.png" alt="VOCTT" class="brand-logo-voctt" style="height: 38px; width: 38px; border-color: rgba(255,255,255,0.4);">
           <div style="border-left: 2px solid rgba(255,255,255,0.25); height: 32px;"></div>
           <div>
-            <h5 class="fw-bold mb-0 text-white" style="font-size: 0.95rem;">
-              <i class="bi bi-shield-check me-1 text-success"></i> Gestão de Contratos, SLA e Auditoria de Preço na Bomba
-            </h5>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <h5 class="fw-bold mb-0 text-white" style="font-size: 0.95rem;">
+                <i class="bi bi-shield-check me-1 text-success"></i> Gestão de Contratos, SLA e Auditoria de Preço na Bomba
+              </h5>
+              <span class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-25 font-monospace" style="font-size: 0.62rem;">Ambiente: Cargosoft</span>
+            </div>
             <span class="small text-white-50" style="font-size: 0.68rem;">
               Régua Comercial Completa: ANP Oficial &bull; Acordo na Mesa &bull; Preço na Bomba &bull; Auditoria Temporal em Reais (R$)
             </span>
@@ -525,7 +544,6 @@
             <i class="bi bi-diagram-3 me-1"></i> Metodologia & Fluxograma
           </button>
           <span class="badge bg-white text-dark font-monospace px-2 py-1" style="font-size: 0.65rem;">VOCTT Auditoria</span>
-          <img src="logo_voctt.png" alt="VOCTT" class="brand-logo-voctt" style="height: 36px; width: 36px; border-color: rgba(255,255,255,0.4);">
         </div>
       </div>
 
@@ -713,11 +731,11 @@
     <!-- RODAPÉ COM VERSIONAMENTO DISCRETO -->
     <div class="d-flex justify-content-between align-items-center py-2 px-1 small text-muted border-top mt-3" style="font-size: 0.72rem;">
       <div class="d-flex align-items-center gap-2">
-        <span>Cargosoft Transportes &copy; 2026</span>
+        <span>Ambiente Operacional: Cargosoft &copy; 2026</span>
         <span class="badge bg-light text-secondary border font-monospace px-2 py-0" style="font-size: 0.65rem;">v2.6.0</span>
       </div>
       <div class="d-flex align-items-center gap-2">
-        Desenvolvido por <strong>VOCTT Inteligência & Consultoria de Frotas</strong>
+        Plataforma <strong>VOCTT Inteligência & Consultoria de Frotas</strong>
         <img src="logo_voctt.png" alt="VOCTT" style="height: 18px; width: 18px; border-radius: 50%;">
       </div>
     </div>
