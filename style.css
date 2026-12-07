@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FOLHA DE ESTILOS GERAIS - CARGOSOFT | VOCTT DATA ANALYTICS DIESEL
+   FOLHA DE ESTILOS GERAIS - VOCTT | FUEL INTELLIGENCE SUITE
    Controla a identidade visual global, tipografia, temas, cards executivos,
    tabelas, badges e componentes responsivos de toda a aplicação.
    ========================================================================== */
@@ -33,7 +33,7 @@ body {
   overflow-x: hidden;
 }
 
-/* CABEÇALHO UNIFICADO & BARRA SUPERIOR MESTRE (FAIXA VERDE FULL-BLEED + CARD BRANCO LOGOS) */
+/* CABEÇALHO UNIFICADO & BARRA SUPERIOR MESTRE */
 .header-bar-unificado {
   position: relative;
   z-index: 1080;
@@ -41,11 +41,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   width: calc(100% + 32px);
   margin: 0 -16px 14px -16px;
   min-height: 74px;
-  padding: 11px 22px;
+  padding: 10px 20px;
   border-radius: 0;
   border: none;
   border-bottom: 1px solid #09291b;
@@ -58,35 +58,87 @@ body {
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   flex: 0 0 auto;
   background: #ffffff;
-  padding: 7px 16px;
+  padding: 7px 14px;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-}
-
-.brand-logo-cargo {
-  height: 42px;
-  width: auto;
-  object-fit: contain;
 }
 
 .brand-divider {
   display: inline-block;
   width: 1.5px;
-  height: 32px;
+  height: 30px;
   background: #cbd5e1;
   flex-shrink: 0;
 }
 
 .brand-logo-voctt {
-  height: 42px;
-  width: 42px;
+  height: 38px;
+  width: 38px;
   object-fit: contain;
   border-radius: 50%;
   border: 1.5px solid #cbd5e1;
   background: #ffffff;
+  flex-shrink: 0;
+}
+
+.brand-title-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-suite-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.brand-env-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 0.64rem;
+  font-weight: 500;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.brand-env-badge strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.brand-env-badge .env-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #15803d;
+  display: inline-block;
+}
+
+.brand-suite-sub {
+  font-size: 0.64rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-top: 2px;
+  white-space: nowrap;
 }
 
 .header-controls-cluster {
@@ -95,9 +147,63 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/* PÍLULA DE SESSÃO AUTENTICADA NO CANTO SUPERIOR DIREITO */
+.user-session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 4px 8px 4px 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.user-session-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.user-session-nome {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.user-session-perfil {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #86efac;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.btn-logout-topbar {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-logout-topbar:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
 }
 
 .header-competencia-box {
@@ -111,7 +217,7 @@ body {
 .competencia-dropdown {
   position: relative;
   display: inline-block;
-  min-width: 215px;
+  min-width: 195px;
 }
 
 .competencia-dropdown-btn {
@@ -119,13 +225,13 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  padding: 6px 11px;
+  padding: 5px 10px;
   border-radius: 8px;
   cursor: pointer;
   white-space: nowrap;
@@ -223,9 +329,9 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.20);
   background: rgba(255, 255, 255, 0.08);
   color: #e2e8f0;
-  font-size: 0.72rem;
+  font-size: 0.70rem;
   font-weight: 600;
-  padding: 6px 12px;
+  padding: 5px 10px;
   border-radius: 20px;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   display: inline-flex;
@@ -253,9 +359,9 @@ body {
   background: rgba(255, 255, 255, 0.10);
   color: rgba(255, 255, 255, 0.90);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  padding: 6px 10px;
+  padding: 5px 9px;
   border-radius: 7px;
   white-space: nowrap;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
@@ -271,7 +377,7 @@ body {
   color: #ffffff;
 }
 
-@media (max-width: 1399.98px) {
+@media (max-width: 1599.98px) {
   .header-bar-unificado {
     flex-wrap: wrap;
   }
