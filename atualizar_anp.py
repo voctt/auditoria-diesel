@@ -15,18 +15,20 @@ from firebase_admin import credentials, firestore
 # FONTES OFICIAIS ANP
 # ==============================================================================
 URL_REVENDA_ESTADOS = (
-    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-estados-desde-2013.xlsx/@@download/file"
+    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/"
+    "precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/"
+    "semanal-estados-desde-2013.xlsx/@@download/file"
 )
 
 URL_DISTRIBUICAO_ESTADOS = (
-    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/arquivos-precos/"
-    "pdc/semanal/combustiveis-liquidos-estados.xlsx"
+    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/"
+    "pdc/semanal/combustiveis-liquidos-estados.xlsx/@@download/file"
 )
 
 URL_ANP_BRASIL = (
-    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/arquivos-precos/"
+    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/"
     "precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/"
-    "semanal-brasil-desde-2013.xlsx"
+    "semanal-brasil-desde-2013.xlsx/@@download/file"
 )
 
 # Limita a carga ao ano corrente; o mesmo valor identifica o documento consumido pelo painel.
@@ -55,7 +57,7 @@ HEADERS = {
     "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
     "Accept-Encoding": "gzip, deflate, br",
     "Connection": "keep-alive",
-    "Referer": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/arquivos-precos",
+    "Referer": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos",
     "Upgrade-Insecure-Requests": "1",
     "Sec-Fetch-Dest": "document",
     "Sec-Fetch-Mode": "navigate",
