@@ -15,9 +15,7 @@ from firebase_admin import credentials, firestore
 # FONTES OFICIAIS ANP
 # ==============================================================================
 URL_REVENDA_ESTADOS = (
-    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/arquivos-precos/"
-    "precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/"
-    "semanal-estados-desde-2013.xlsx"
+    "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-estados-desde-2013.xlsx/@@download/file"
 )
 
 URL_DISTRIBUICAO_ESTADOS = (
