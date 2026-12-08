@@ -38,39 +38,58 @@
 <body>
   <div class="container-fluid px-0">
 
-    <!-- CABEÇALHO UNIFICADO & BARRA SUPERIOR MESTRE -->
+    <!-- CABEÇALHO UNIFICADO & BARRA SUPERIOR MESTRE (2 NÍVEIS) -->
     <header class="header-bar-unificado mb-3">
-      <div class="header-brand-cluster">
-        <img src="logo_voctt.png" alt="VOCTT" class="brand-logo-voctt" title="VOCTT Inteligência & Consultoria de Frotas">
-        <span class="brand-divider" aria-hidden="true"></span>
-        <div class="brand-title-group">
-          <div class="brand-title-row">
-            <span class="brand-suite-title">VOCTT | Fuel Intelligence Suite</span>
-            <span class="brand-env-badge" title="Base operacional ativa conectada">
-              <i class="env-dot"></i> Ambiente: <strong>Cargosoft</strong>
-            </span>
+      <!-- NÍVEL 1: FAIXA SUPERIOR INSTITUCIONAL & CONTROLES GLOBAIS -->
+      <div class="header-top-band">
+        <div class="header-brand-cluster">
+          <img src="logo_voctt.png" alt="VOCTT" class="brand-logo-voctt" title="VOCTT Inteligência & Consultoria de Frotas">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <div class="brand-title-group">
+            <div class="brand-title-row">
+              <span class="brand-suite-title">VOCTT | Fuel Intelligence Suite</span>
+              <span class="brand-env-badge" title="Base operacional ativa conectada">
+                <i class="env-dot"></i> Ambiente: <strong>Cargosoft</strong>
+              </span>
+            </div>
+            <span class="brand-suite-sub">Inteligência de Abastecimento &amp; Governança Diesel</span>
           </div>
-          <span class="brand-suite-sub">Inteligência de Abastecimento &amp; Governança Diesel</span>
+        </div>
+
+        <div class="header-controls-cluster">
+          <div class="header-competencia-box">
+            <label for="btnCompetenciaCustom" class="header-competencia-label">
+              <i class="bi bi-calendar3 me-1"></i> Competência:
+            </label>
+            <div class="competencia-dropdown" id="dropdownCompetenciaCustom">
+              <button type="button" id="btnCompetenciaCustom" class="competencia-dropdown-btn" aria-haspopup="listbox" aria-expanded="false" onclick="alternarDropdownCompetencia(event)">
+                <span id="lblCompetenciaAtiva">Carregando...</span>
+                <i class="bi bi-chevron-down competencia-dropdown-caret" aria-hidden="true"></i>
+              </button>
+              <div id="listaCompetenciaCustom" class="competencia-dropdown-menu" role="listbox" hidden></div>
+            </div>
+            <select id="filtroMesAno" class="d-none" aria-hidden="true" tabindex="-1" onchange="processarPainel()">
+            </select>
+          </div>
+
+          <button id="btnSincronizar" class="btn btn-sync-discreto" onclick="carregarDados()" title="Sincronizar Base KMM">
+            <i class="bi bi-arrow-repeat"></i>
+            <span>Sincronizar KMM</span>
+          </button>
+
+          <div class="user-session-pill" id="userSessionPill">
+            <div class="user-session-info">
+              <span class="user-session-nome" id="usuarioLogadoNome">--</span>
+              <span class="user-session-perfil" id="usuarioLogadoCargo">--</span>
+            </div>
+            <button type="button" class="btn-logout-topbar" id="btnSairSistema" onclick="encerrarSessaoVoctt()" title="Encerrar sessão">Sair</button>
+          </div>
         </div>
       </div>
 
-      <div class="header-controls-cluster">
-        <div class="header-competencia-box">
-          <label for="btnCompetenciaCustom" class="small fw-bold text-white-50 text-uppercase mb-0" style="font-size: 0.65rem; white-space: nowrap;">
-            <i class="bi bi-calendar3 me-1"></i> Competência:
-          </label>
-          <div class="competencia-dropdown" id="dropdownCompetenciaCustom">
-            <button type="button" id="btnCompetenciaCustom" class="competencia-dropdown-btn" aria-haspopup="listbox" aria-expanded="false" onclick="alternarDropdownCompetencia(event)">
-              <span id="lblCompetenciaAtiva">Carregando...</span>
-              <i class="bi bi-chevron-down competencia-dropdown-caret" aria-hidden="true"></i>
-            </button>
-            <div id="listaCompetenciaCustom" class="competencia-dropdown-menu" role="listbox" hidden></div>
-          </div>
-          <select id="filtroMesAno" class="d-none" aria-hidden="true" tabindex="-1" onchange="processarPainel()">
-          </select>
-        </div>
-
-        <div class="d-flex align-items-center gap-1 flex-nowrap cockpit-modos" style="overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;">
+      <!-- NÍVEL 2: BARRA DE NAVEGAÇÃO DEDICADA AOS MÓDULOS -->
+      <nav class="header-nav-band" aria-label="Navegação de módulos">
+        <div class="cockpit-modos">
           <button class="btn-toggle-tipo active" id="btnModoGeral" onclick="alternarModoOperacao('TODOS')">
             <i class="bi bi-pie-chart-fill me-1"></i> Consolidado Geral
           </button>
@@ -93,20 +112,7 @@
             <i class="bi bi-briefcase-fill me-1"></i> Fechamento Executivo
           </button>
         </div>
-
-        <button id="btnSincronizar" class="btn btn-sync-discreto" onclick="carregarDados()" title="Sincronizar Base KMM">
-          <i class="bi bi-arrow-repeat"></i>
-          <span>Sincronizar KMM</span>
-        </button>
-
-        <div class="user-session-pill" id="userSessionPill">
-          <div class="user-session-info">
-            <span class="user-session-nome" id="usuarioLogadoNome">--</span>
-            <span class="user-session-perfil" id="usuarioLogadoCargo">--</span>
-          </div>
-          <button type="button" class="btn-logout-topbar" id="btnSairSistema" onclick="encerrarSessaoVoctt()" title="Encerrar sessão">Sair</button>
-        </div>
-      </div>
+      </nav>
     </header>
 
     <!-- VISÃO EXECUTIVA: INDICADORES, MAPA E REFERÊNCIAS -->
