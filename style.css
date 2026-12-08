@@ -33,24 +33,30 @@ body {
   overflow-x: hidden;
 }
 
-/* CABEÇALHO UNIFICADO & BARRA SUPERIOR MESTRE */
+/* CABEÇALHO UNIFICADO & BARRA SUPERIOR MESTRE (2 NÍVEIS - PADRÃO VOCTT SUITE) */
 .header-bar-unificado {
   position: relative;
   z-index: 1080;
   overflow: visible;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
+  flex-direction: column;
   width: calc(100% + 32px);
   margin: 0 -16px 14px -16px;
-  min-height: 74px;
-  padding: 10px 20px;
   border-radius: 0;
   border: none;
-  border-bottom: 1px solid #09291b;
-  background: linear-gradient(180deg, #144932 0%, #0d3725 100%);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
+}
+
+/* NÍVEL 1: FAIXA SUPERIOR BRANCA (MARCA + COMPETÊNCIA + SYNC + SESSÃO) */
+.header-top-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 10px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .header-brand-cluster {
@@ -58,25 +64,25 @@ body {
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   flex: 0 0 auto;
-  background: #ffffff;
-  padding: 7px 14px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .brand-divider {
   display: inline-block;
   width: 1.5px;
-  height: 30px;
+  height: 32px;
   background: #cbd5e1;
   flex-shrink: 0;
 }
 
 .brand-logo-voctt {
-  height: 38px;
-  width: 38px;
+  height: 40px;
+  width: 40px;
   object-fit: contain;
   border-radius: 50%;
   border: 1.5px solid #cbd5e1;
@@ -94,12 +100,12 @@ body {
 .brand-title-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   flex-wrap: wrap;
 }
 
 .brand-suite-title {
-  font-size: 0.84rem;
+  font-size: 0.94rem;
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.02em;
@@ -110,12 +116,12 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #f1f5f9;
+  background: #f8fafc;
   border: 1px solid #cbd5e1;
   color: #475569;
-  font-size: 0.64rem;
+  font-size: 0.66rem;
   font-weight: 500;
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -134,7 +140,7 @@ body {
 }
 
 .brand-suite-sub {
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   color: #64748b;
   font-weight: 500;
   margin-top: 2px;
@@ -147,19 +153,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 10px;
   flex: 1 1 auto;
   min-width: 0;
 }
 
-/* PÍLULA DE SESSÃO AUTENTICADA NO CANTO SUPERIOR DIREITO */
+/* PÍLULA DE SESSÃO AUTENTICADA NO CANTO SUPERIOR DIREITO (FUNDO CLARO) */
 .user-session-pill {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  background: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 4px 8px 4px 11px;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 4px 8px 4px 13px;
   border-radius: 999px;
   flex-shrink: 0;
 }
@@ -172,28 +178,28 @@ body {
 }
 
 .user-session-nome {
-  font-size: 0.71rem;
+  font-size: 0.73rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   white-space: nowrap;
 }
 
 .user-session-perfil {
   font-size: 0.58rem;
   font-weight: 700;
-  color: #86efac;
+  color: #475569;
   text-transform: uppercase;
   letter-spacing: 0.3px;
   white-space: nowrap;
 }
 
 .btn-logout-topbar {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-  font-size: 0.65rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.66rem;
   font-weight: 700;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -213,7 +219,16 @@ body {
   flex: 0 0 auto;
 }
 
-/* DROPDOWN CUSTOMIZADO DE COMPETÊNCIA */
+.header-competencia-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+/* DROPDOWN CUSTOMIZADO DE COMPETÊNCIA (ADAPTADO PARA FUNDO CLARO) */
 .competencia-dropdown {
   position: relative;
   display: inline-block;
@@ -226,12 +241,12 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #ffffff;
-  font-size: 0.72rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.73rem;
   font-weight: 600;
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 8px;
   cursor: pointer;
   white-space: nowrap;
@@ -240,20 +255,20 @@ body {
 
 .competencia-dropdown-btn:hover,
 .competencia-dropdown.aberto .competencia-dropdown-btn {
-  background: rgba(255, 255, 255, 0.19);
-  border-color: rgba(134, 239, 172, 0.55);
-  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22);
+  background: #ffffff;
+  border-color: #15803d;
+  box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.14);
 }
 
 .competencia-dropdown-caret {
   font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
   transition: transform 0.18s ease;
 }
 
 .competencia-dropdown.aberto .competencia-dropdown-caret {
   transform: rotate(180deg);
-  color: #4ade80;
+  color: #15803d;
 }
 
 .competencia-dropdown-menu {
@@ -265,13 +280,13 @@ body {
   max-height: 290px;
   overflow-y: auto;
   z-index: 1200;
-  background: #0d3524;
-  border: 1px solid rgba(134, 239, 172, 0.28);
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
   border-radius: 10px;
   padding: 5px;
-  box-shadow: 0 12px 28px rgba(4, 20, 13, 0.42);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
 }
 
 .competencia-dropdown-menu[hidden] {
@@ -287,7 +302,7 @@ body {
   background: transparent;
   border: none;
   border-radius: 7px;
-  color: #e2e8f0;
+  color: #1e293b;
   font-size: 0.74rem;
   font-weight: 500;
   padding: 7px 10px;
@@ -298,13 +313,13 @@ body {
 }
 
 .competencia-dropdown-item:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .competencia-dropdown-item.ativo {
-  background: #22c55e;
-  color: #052e16;
+  background: #15803d;
+  color: #ffffff;
   font-weight: 700;
 }
 
@@ -312,80 +327,106 @@ body {
   font-size: 0.78rem;
 }
 
-.cockpit-modos {
-  align-self: center;
-  padding: 0 !important;
-  margin-bottom: 0;
-  min-width: 0;
-}
-
-.cockpit-modos .btn-toggle-tipo {
-  align-self: center;
-  margin-block: 0;
-}
-
-/* BOTÕES DA BARRA SUPERIOR LISOS (FLAT) */
-.btn-toggle-tipo {
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
-  font-size: 0.70rem;
-  font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 20px;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.btn-toggle-tipo:hover:not(.active) {
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.34);
-}
-.btn-toggle-tipo.active {
-  background: #22c55e !important;
-  color: #052e16 !important;
-  border-color: #22c55e !important;
-  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.30) !important;
-}
-
 .btn-sync-discreto {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex: 0 0 auto;
-  background: rgba(255, 255, 255, 0.10);
-  color: rgba(255, 255, 255, 0.90);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 0.68rem;
+  background: #f8fafc;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  font-size: 0.70rem;
   font-weight: 600;
-  padding: 5px 9px;
-  border-radius: 7px;
+  padding: 5px 11px;
+  border-radius: 8px;
   white-space: nowrap;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 .btn-sync-discreto:hover,
 .btn-sync-discreto:focus-visible {
-  background: rgba(255, 255, 255, 0.20);
+  background: #1c483a;
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.40);
+  border-color: #1c483a;
 }
 .btn-sync-discreto:disabled {
   opacity: 0.65;
-  color: #ffffff;
+  color: #475569;
 }
 
-@media (max-width: 1599.98px) {
-  .header-bar-unificado {
+/* NÍVEL 2: FAIXA DE NAVEGAÇÃO DEDICADA AOS 7 MÓDULOS */
+.header-nav-band {
+  width: 100%;
+  background: linear-gradient(180deg, #144932 0%, #0d3725 100%);
+  border-bottom: 1px solid #09291b;
+  padding: 0 24px;
+}
+
+.cockpit-modos {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 !important;
+  margin-bottom: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cockpit-modos::-webkit-scrollbar {
+  display: none;
+}
+
+/* BOTÕES DA BARRA DE NAVEGAÇÃO (ESTILO ABA EXECUTIVA VOCTT SUITE) */
+.btn-toggle-tipo {
+  flex: 1 1 0;
+  justify-content: center;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.10);
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 0;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.btn-toggle-tipo:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.10);
+}
+.btn-toggle-tipo:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+.btn-toggle-tipo.active {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-bottom: 3px solid #facc15 !important;
+  font-weight: 700;
+  box-shadow: none !important;
+}
+
+@media (max-width: 1199.98px) {
+  .header-top-band {
     flex-wrap: wrap;
+    padding: 10px 16px;
   }
   .header-controls-cluster {
     width: 100%;
     justify-content: space-between;
     flex-wrap: wrap;
-    padding-top: 4px;
+  }
+  .header-nav-band {
+    padding: 0 12px;
+  }
+  .btn-toggle-tipo {
+    flex: 0 0 auto;
+    padding: 8px 14px;
   }
 }
 
